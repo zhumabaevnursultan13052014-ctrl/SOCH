@@ -1,0 +1,1231 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Повторение к СОЧ 7.2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: workbook metaphor — formula bar input, sheet grids, tabs like worksheet tabs at the bottom-of-sheet style, single centered column */
+:root {
+  --bg: #F3F6F5;
+  --paper: #FFFFFF;
+  --ink: #15302C;
+  --muted: #5B6F6A;
+  --line: #CCD9D5;
+  --grid: #E3EBE8;
+  --head: #EAF1EE;
+  --accent: #17795F;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #DDF0E8;
+  --amber: #B7791F;
+  --amber-soft: #FBEFD9;
+  --ok: #1C7C4A;
+  --ok-soft: #E2F4E9;
+  --bad: #B23A2A;
+  --bad-soft: #FBE7E3;
+  --cell-hl: #FFF4CC;
+  --focus: #2F7BD8;
+  --f-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", "Consolas", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1A18; --paper: #172623; --ink: #E4EFEB; --muted: #9DB3AD; --line: #2E4540; --grid: #24383A; --head: #1D302D;
+    --accent: #3FBF95; --accent-ink: #08221A; --accent-soft: #173A30; --amber: #E3A94B; --amber-soft: #3A2D16;
+    --ok: #5ED39A; --ok-soft: #173426; --bad: #F08A78; --bad-soft: #3E1F1A; --cell-hl: #3D3517; --focus: #7AB4FF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1A18; --paper: #172623; --ink: #E4EFEB; --muted: #9DB3AD; --line: #2E4540; --grid: #24383A; --head: #1D302D;
+  --accent: #3FBF95; --accent-ink: #08221A; --accent-soft: #173A30; --amber: #E3A94B; --amber-soft: #3A2D16;
+  --ok: #5ED39A; --ok-soft: #173426; --bad: #F08A78; --bad-soft: #3E1F1A; --cell-hl: #3D3517; --focus: #7AB4FF;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 24px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font: 600 12px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 800 clamp(26px, 5vw, 36px)/1.15 var(--f-display); margin: 0; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 62ch; }
+nav.tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 2px solid var(--line); padding-bottom: 0; }
+nav.tabs button { font: 600 14px/1.2 var(--f-body); color: var(--muted); background: transparent; border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0; padding: 9px 12px 8px; cursor: pointer; display: grid; gap: 1px; text-align: left; margin-bottom: -2px; }
+nav.tabs button small { font: 500 11px/1 var(--f-mono); color: var(--muted); opacity: .85; }
+nav.tabs button[aria-selected="true"] { color: var(--ink); background: var(--paper); border-color: var(--line); border-bottom: 2px solid var(--paper); }
+nav.tabs button[aria-selected="true"] small { color: var(--accent); }
+nav.tabs button:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: clamp(16px, 3vw, 24px); display: grid; gap: 16px; min-width: 0; }
+.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; }
+.panel-head h2 { font: 700 20px/1.25 var(--f-display); margin: 0; }
+.co { font: 500 13px/1.4 var(--f-body); color: var(--muted); margin: 2px 0 0; }
+.tally { font: 600 13px/1 var(--f-mono); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tally b { color: var(--accent); }
+.q { display: grid; gap: 14px; min-width: 0; }
+.q + .q { border-top: 1px dashed var(--line); padding-top: 18px; }
+.qmeta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { font: 600 12px/1 var(--f-body); padding: 5px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.chip.pts { background: var(--amber-soft); color: var(--amber); font-family: var(--f-mono); }
+.chip.kind { background: var(--head); color: var(--muted); }
+.prompt { margin: 0; font-size: 17px; max-width: 68ch; overflow-wrap: anywhere; }
+.prompt code, .fb code, .sol code { font: 600 0.95em var(--f-mono); background: var(--head); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.sheet-box { overflow-x: auto; max-width: 100%; }
+table.sheet { border-collapse: collapse; font: 500 14px/1.3 var(--f-body); font-variant-numeric: tabular-nums; background: var(--paper); }
+table.sheet th, table.sheet td { border: 1px solid var(--grid); padding: 5px 10px; min-width: 44px; }
+table.sheet th { background: var(--head); color: var(--muted); font: 600 12px/1 var(--f-mono); text-align: center; }
+table.sheet td.n { text-align: right; }
+table.sheet td.h { font-weight: 700; }
+table.sheet td.hl { background: var(--cell-hl); outline: 2px solid var(--amber); outline-offset: -2px; font-weight: 700; text-align: center; color: var(--amber); }
+.fx { display: flex; align-items: stretch; border: 2px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--paper); max-width: 640px; }
+.fx:focus-within { border-color: var(--accent); }
+.fx .ref { font: 700 14px/1 var(--f-mono); color: var(--muted); background: var(--head); padding: 0 12px; display: flex; align-items: center; border-right: 1px solid var(--line); white-space: nowrap; }
+.fx .ico { font: italic 600 15px/1 Georgia, serif; color: var(--accent); padding: 0 10px; display: flex; align-items: center; }
+.fx input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 600 16px/1 var(--f-mono); padding: 12px 10px 12px 0; }
+.fx input:focus { outline: none; }
+.num input { font: 600 17px/1 var(--f-mono); color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 8px; padding: 10px 12px; width: 12em; max-width: 100%; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices button { font: 600 14px/1 var(--f-body); color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+.choices button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.choices button.right { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+.choices button.wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.fmtrows { display: grid; gap: 8px; }
+.fmtrow { display: grid; grid-template-columns: 2.2em minmax(7em, 10em) 1fr; gap: 10px; align-items: center; }
+.fmtrow .val { font: 600 15px/1 var(--f-mono); }
+.fmtrow select { font: 500 15px/1 var(--f-body); color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 8px; padding: 8px; min-width: 0; }
+.fmtrow select.right { border-color: var(--ok); } .fmtrow select.wrong { border-color: var(--bad); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { font: 600 14px/1 var(--f-body); border-radius: 8px; padding: 11px 16px; cursor: pointer; border: 2px solid var(--line); background: var(--paper); color: var(--ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.ghost { border-color: transparent; color: var(--muted); }
+.fb { border-radius: 8px; padding: 12px 14px; display: grid; gap: 8px; font-size: 15px; }
+.fb.ok { background: var(--ok-soft); color: var(--ok); }
+.fb.bad { background: var(--bad-soft); color: var(--bad); }
+.fb.hint { background: var(--amber-soft); color: var(--amber); }
+.fb strong { font-family: var(--f-display); }
+.parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; color: var(--ink); }
+.parts li { display: flex; gap: 8px; align-items: baseline; }
+.parts .mk { font: 700 13px/1 var(--f-mono); min-width: 2.6em; }
+.parts .mk.y { color: var(--ok); } .parts .mk.n { color: var(--bad); }
+.sol { color: var(--ink); }
+.minitotal { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; background: var(--head); border-radius: 10px; padding: 14px 16px; }
+.minitotal .score { font: 800 28px/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.minitotal .score small { font: 600 15px var(--f-body); color: var(--muted); }
+.memo { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.memo div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; background: var(--paper); }
+.memo b { display: block; font: 700 13px/1.3 var(--f-display); margin-bottom: 2px; }
+.memo code { font: 600 13px var(--f-mono); }
+footer { color: var(--muted); font-size: 13px; }
+@media (max-width: 520px) {
+  nav.tabs button { padding: 8px 9px 7px; font-size: 13px; }
+  .fmtrow { grid-template-columns: 2em 1fr; } .fmtrow select { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) { .fb { animation: pop .18s ease-out; } @keyframes pop { from { transform: translateY(-3px); opacity: .6; } to { transform: none; opacity: 1; } } }
+</style>
+<style>
+table.sheet td.sel { background: var(--cell-hl); outline: 2px solid var(--amber); outline-offset: -2px; font-weight: 700; }
+table.grid td { padding: 0; min-width: 0; }
+table.grid td input { width: 100%; min-width: 7.5em; border: 0; background: transparent; color: var(--ink); font: 500 15px/1.2 var(--f-body); padding: 8px; }
+table.grid td input:focus { outline: 2px solid var(--focus); outline-offset: -2px; background: var(--paper); }
+table.grid td.right { background: var(--ok-soft); }
+table.grid td.wrong { background: var(--bad-soft); }
+.story { display: block; margin: 0 0 10px; padding: 12px 14px; border-radius: 10px; background: var(--head); font-size: 16px; max-width: 68ch; }
+.order { margin: 0; padding-left: 1.4em; display: grid; gap: 2px; }
+.chip.num { background: var(--ink); color: var(--paper); font-family: var(--f-mono); }
+.sechead { font: 800 15px/1.3 var(--f-display); letter-spacing: .02em; color: var(--accent); border-top: 2px solid var(--accent); padding-top: 12px; margin-top: 6px; }
+.progress { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.pg { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: var(--paper); display: grid; gap: 4px; min-width: 0; }
+.pg-top { display: flex; justify-content: space-between; gap: 6px; font: 600 12px/1 var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.pg-co { color: var(--accent); }
+.pg-name { font: 600 13px/1.25 var(--f-body); }
+.bar { height: 6px; border-radius: 3px; background: var(--grid); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--muted); }
+.pg.good .bar i { background: var(--ok); } .pg.mid .bar i { background: var(--amber); } .pg.low .bar i { background: var(--bad); }
+.plabel { font: 600 12px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">7 класс • 2 четверть • Разделы 7.2А и 7.2В</div>
+    <h1>Общее повторение к СОЧ</h1>
+    <p class="lead">Все цели обучения двух разделов в одном месте: форматы данных, формулы и ссылки, логические функции, СЧЕТЕСЛИ и СУММЕСЛИ, табличная модель, сортировка и фильтрация. Каждый раз новые данные, формулы проверяются по частям — как в схеме оценивания.</p>
+  </header>
+
+  <div class="memo" aria-label="Памятка">
+    <div><b>Формулы</b>Знак <code>=</code>, между аргументами <code>;</code>, текст и условия в кавычках: <code>"7А"</code>, <code>"&gt;=10"</code></div>
+    <div><b>Логика и подсчёт</b>И — оба условия, ИЛИ — хотя бы одно. <code>СЧЕТЕСЛИ(где;"что")</code>, <code>СУММЕСЛИ(где;"что";что сложить)</code></div>
+    <div><b>Табличная модель</b>Запись — строка, поле — столбец. Строка 1 — заголовки, числа без «шт.» и «тг».</div>
+    <div><b>Сортировка и фильтр</b>Возрастание: 1 → 9, А → Я. Фильтр скрывает записи, не удаляя их.</div>
+  </div>
+
+  <section aria-labelledby="pl" style="display:grid;gap:8px">
+    <p class="plabel" id="pl">Мой прогресс по целям обучения</p>
+    <div class="progress" id="progress"></div>
+  </section>
+
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <section class="panel" id="panel" role="tabpanel" aria-live="polite"></section>
+  <footer>Результаты хранятся только на этом телефоне. Задания не повторяются: показано новых заданий — <b id="seen-count">0</b>. Вкладка «Слабые места» выбирает тему, где у тебя меньше всего верных ответов.</footer>
+</div>
+
+<script>
+/* ======================= ФОРМУЛЬНЫЙ ДВИЖОК ======================= */
+const CYR2LAT = { "А":"A","В":"B","С":"C","Е":"E","Н":"H","К":"K","М":"M","О":"O","Р":"P","Т":"T","Х":"X" };
+const LAT2CYR = Object.fromEntries(Object.entries(CYR2LAT).map(([c, l]) => [l, c]));
+const toLatRef = (s) => s.replace(/[АВСЕНКМОРТХ]/g, (c) => CYR2LAT[c]);
+const canonText = (s) => String(s).toUpperCase().replace(/Ё/g, "Е").replace(/[ABCEHKMOPTX]/g, (c) => LAT2CYR[c]).trim();
+const FN = {
+  "СУММ":"SUM","SUM":"SUM","СРЗНАЧ":"AVERAGE","AVERAGE":"AVERAGE","МАКС":"MAX","MAX":"MAX","МИН":"MIN","MIN":"MIN",
+  "СЧЕТ":"COUNT","COUNT":"COUNT","ЕСЛИ":"IF","IF":"IF","И":"AND","AND":"AND","ИЛИ":"OR","OR":"OR","НЕ":"NOT","NOT":"NOT",
+  "СЧЕТЕСЛИ":"COUNTIF","COUNTIF":"COUNTIF","СУММЕСЛИ":"SUMIF","SUMIF":"SUMIF"
+};
+const FN_RU = { SUM:"СУММ", AVERAGE:"СРЗНАЧ", MAX:"МАКС", MIN:"МИН", COUNT:"СЧЁТ", IF:"ЕСЛИ", AND:"И", OR:"ИЛИ", NOT:"НЕ", COUNTIF:"СЧЕТЕСЛИ", SUMIF:"СУММЕСЛИ" };
+function canonFn(name) {
+  const up = name.toUpperCase().replace(/Ё/g, "Е");
+  if (FN[up]) return FN[up];
+  const cyr = up.replace(/[ABCEHKMOPTX]/g, (c) => LAT2CYR[c]);
+  return FN[cyr] || null;
+}
+function prep(raw) {
+  let s = String(raw || "").trim().replace(/[“”„«»]/g, '"').replace(/[‘’]/g, "'").replace(/[−–]/g, "-");
+  return s;
+}
+function tokenize(src) {
+  const t = []; let i = 0; const s = src;
+  while (i < s.length) {
+    const c = s[i];
+    if (c === " " || c === "\t") { i++; continue; }
+    if (c === '"') { let j = i + 1, v = ""; while (j < s.length && s[j] !== '"') v += s[j++]; if (j >= s.length) throw err("Не закрыта кавычка"); t.push({ k: "str", v }); i = j + 1; continue; }
+    let m = s.slice(i).match(/^\d+(?:[.,]\d+)?/);
+    if (m && !/^[A-Za-zА-Яа-яЁё$]/.test(s.slice(i + m[0].length))) {
+      // "3,14" — десятичная запятая, если после запятой цифры и перед ней число
+      t.push({ k: "num", v: parseFloat(m[0].replace(",", ".")), raw: m[0] }); i += m[0].length; continue;
+    }
+    m = s.slice(i).match(/^\d+[A-Za-zА-Яа-яЁё]+/);
+    if (m) throw err("«" + m[0] + "» без кавычек. Текст в формуле пишется в кавычках: \"" + m[0] + "\"");
+    m = s.slice(i).match(/^(\$?)([A-Za-zАВСЕНКМОРТХавсенкмортх]{1,2})(\$?)(\d+)(?![\d(A-Za-zА-Яа-я])/);
+    if (m) { const col = toLatRef(m[2].toUpperCase()); t.push({ k: "ref", ac: !!m[1], col, ar: !!m[3], row: +m[4] }); i += m[0].length; continue; }
+    m = s.slice(i).match(/^[A-Za-zА-Яа-яЁё]+/);
+    if (m) { t.push({ k: "name", v: m[0] }); i += m[0].length; continue; }
+    const two = s.slice(i, i + 2);
+    if (["<=", ">=", "<>", "=>", "=<"].includes(two)) { if (two === "=>" || two === "=<") throw err("Знак сравнения записан неверно: «" + two + "». Пиши " + (two === "=>" ? ">=" : "<=")); t.push({ k: "op", v: two }); i += 2; continue; }
+    if ("+-*/^&=<>%():;,".includes(c)) { t.push({ k: c === ";" ? "sep" : c === "," ? "comma" : "op", v: c }); i++; continue; }
+    throw err("Непонятный символ «" + c + "»");
+  }
+  return t;
+}
+function err(msg) { const e = new Error(msg); e.user = true; return e; }
+function parse(raw) {
+  let s = prep(raw);
+  if (!s.startsWith("=")) throw err("Формула должна начинаться со знака =");
+  const toks = tokenize(s.slice(1)); let p = 0; const warn = [];
+  const peek = () => toks[p], next = () => toks[p++];
+  const isOp = (v) => peek() && peek().k === "op" && peek().v === v;
+  function cmp() { let l = cat(); while (peek() && peek().k === "op" && ["=", "<>", "<", ">", "<=", ">="].includes(peek().v)) { const o = next().v; l = { t: "bin", o, l, r: cat() }; } return l; }
+  function cat() { let l = add(); while (isOp("&")) { next(); l = { t: "bin", o: "&", l, r: add() }; } return l; }
+  function add() { let l = mul(); while (isOp("+") || isOp("-")) { const o = next().v; l = { t: "bin", o, l, r: mul() }; } return l; }
+  function mul() { let l = pw(); while (isOp("*") || isOp("/")) { const o = next().v; l = { t: "bin", o, l, r: pw() }; } return l; }
+  function pw() { let l = un(); while (isOp("^")) { next(); l = { t: "bin", o: "^", l, r: un() }; } return l; }
+  function un() { if (isOp("-")) { next(); return { t: "neg", e: un() }; } if (isOp("+")) { next(); return un(); } return pct(); }
+  function pct() { let e = prim(); while (isOp("%")) { next(); e = { t: "pct", e }; } return e; }
+  function prim() {
+    const tk = next();
+    if (!tk) throw err("Формула обрывается — чего-то не хватает в конце");
+    if (tk.k === "num") return { t: "num", v: tk.v };
+    if (tk.k === "str") return { t: "str", v: tk.v };
+    if (tk.k === "ref") {
+      if (isOp(":")) { next(); const b = next(); if (!b || b.k !== "ref") throw err("После двоеточия должен быть адрес ячейки"); return { t: "range", a: tk, b }; }
+      return { t: "ref", r: tk };
+    }
+    if (tk.k === "name") {
+      const up = canonText(tk.v);
+      if (isOp("(")) {
+        next(); const name = canonFn(tk.v); if (!name) throw err("Нет такой функции: «" + tk.v.toUpperCase() + "»");
+        const args = [];
+        if (isOp(")")) { next(); return { t: "fn", name, args, raw: tk.v }; }
+        while (true) {
+          if (peek() && (peek().k === "sep" || peek().k === "comma") ) { args.push({ t: "empty" }); }
+          else args.push(cmp());
+          const nx = next();
+          if (!nx) throw err("Не закрыта скобка функции " + tk.v.toUpperCase());
+          if (nx.k === "op" && nx.v === ")") break;
+          if (nx.k === "comma") { warn.push("comma"); continue; }
+          if (nx.k === "sep") continue;
+          throw err("Между аргументами нужна точка с запятой ;");
+        }
+        return { t: "fn", name, args, raw: tk.v };
+      }
+      if (up === "ИСТИНА" || up === "TRUE") return { t: "bool", v: true };
+      if (up === "ЛОЖЬ" || up === "FALSE") return { t: "bool", v: false };
+      throw err("Слово «" + tk.v + "» без кавычек. Текст в формуле пишется в кавычках: \"" + tk.v + "\"");
+    }
+    if (tk.k === "op" && tk.v === "(") { const e = cmp(); const c = next(); if (!c || c.v !== ")") throw err("Не закрыта скобка"); return e; }
+    if (tk.k === "sep" || tk.k === "comma") throw err("Лишняя точка с запятой или пропущен аргумент");
+    if (tk.k === "op" && ["<", ">", "<=", ">=", "<>"].includes(tk.v)) throw err("Условие со знаком сравнения пишется в кавычках целиком, например \"" + tk.v + "10\"");
+    throw err("Неожиданный знак «" + tk.v + "»");
+  }
+  const ast = cmp();
+  if (p < toks.length) { const r = toks[p]; if (r.k === "op" && r.v === ")") throw err("Лишняя закрывающая скобка"); if (r.k === "str" || r.k === "sep") throw err("Пропущена точка с запятой ; перед следующим аргументом"); throw err("Лишние символы в конце формулы"); }
+  if (warn.length) { const e = err("В русской версии Excel аргументы разделяются точкой с запятой ; — не запятой"); e.comma = true; e.ast = ast; throw e; }
+  return ast;
+}
+const colNum = (c) => c.split("").reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+const colStr = (n) => { let s = ""; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+function rangeCells(a, b) { const c1 = colNum(a.col), c2 = colNum(b.col), r1 = a.row, r2 = b.row, out = []; for (let r = Math.min(r1, r2); r <= Math.max(r1, r2); r++) for (let c = Math.min(c1, c2); c <= Math.max(c1, c2); c++) out.push(colStr(c) + r); return out; }
+const isNum = (v) => typeof v === "number" && isFinite(v);
+function toNum(v) { if (isNum(v)) return v; if (typeof v === "boolean") return v ? 1 : 0; if (v === null || v === undefined || v === "") return 0; const n = parseFloat(String(v).replace(",", ".")); if (isFinite(n) && /^\s*-?\d+([.,]\d+)?\s*$/.test(String(v))) return n; throw err("#ЗНАЧ! — с текстом нельзя считать"); }
+function toBool(v) { if (typeof v === "boolean") return v; if (isNum(v)) return v !== 0; throw err("#ЗНАЧ! — условие должно давать ИСТИНА или ЛОЖЬ"); }
+function critTest(crit, val) {
+  if (isNum(crit)) return isNum(val) ? val === crit : canonText(val) === String(crit);
+  if (typeof crit === "boolean") return val === crit;
+  let s = String(crit), op = "=";
+  const m = s.match(/^(<=|>=|<>|<|>|=)/); if (m) { op = m[1]; s = s.slice(op.length); }
+  const n = /^\s*-?\d+([.,]\d+)?\s*$/.test(s) ? parseFloat(s.replace(",", ".")) : null;
+  if (n !== null && s !== "") {
+    if (!isNum(val)) return op === "<>";
+    return { "=": val === n, "<>": val !== n, "<": val < n, ">": val > n, "<=": val <= n, ">=": val >= n }[op];
+  }
+  if (["<", ">", "<=", ">="].includes(op)) return false;
+  const want = canonText(s);
+  const rx = new RegExp("^" + want.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\?/g, ".") + "$");
+  const have = val === null || val === undefined ? "" : canonText(val);
+  const hit = s === "" ? have === "" : (typeof val === "string" && rx.test(have));
+  return op === "<>" ? !hit : hit;
+}
+function evaluate(ast, env) {
+  const get = (r) => { const v = env[r.col + r.row]; return v === undefined ? null : v; };
+  function ev(n) {
+    switch (n.t) {
+      case "num": case "str": case "bool": return n.v;
+      case "empty": return null;
+      case "ref": return get(n.r);
+      case "range": return rangeCells(n.a, n.b).map((k) => (env[k] === undefined ? null : env[k]));
+      case "neg": return -toNum(ev(n.e));
+      case "pct": return toNum(ev(n.e)) / 100;
+      case "bin": {
+        const a = ev(n.l), b = ev(n.r);
+        if (Array.isArray(a) || Array.isArray(b)) throw err("Диапазон можно использовать только внутри функции");
+        switch (n.o) {
+          case "+": return toNum(a) + toNum(b); case "-": return toNum(a) - toNum(b); case "*": return toNum(a) * toNum(b);
+          case "/": { const d = toNum(b); if (d === 0) throw err("#ДЕЛ/0! — деление на ноль"); return toNum(a) / d; }
+          case "^": return Math.pow(toNum(a), toNum(b)); case "&": return String(a ?? "") + String(b ?? "");
+          default: {
+            let x = a, y = b;
+            if (typeof x === "string" && typeof y === "string") { x = canonText(x); y = canonText(y); }
+            else if (typeof x === "string" || typeof y === "string") { if (n.o === "=") return false; if (n.o === "<>") return true; x = typeof x === "string" ? 1e15 : x; y = typeof y === "string" ? 1e15 : y; }
+            if (x === null) x = typeof y === "string" ? "" : 0; if (y === null) y = typeof x === "string" ? "" : 0;
+            return { "=": x === y, "<>": x !== y, "<": x < y, ">": x > y, "<=": x <= y, ">=": x >= y }[n.o];
+          }
+        }
+      }
+      case "fn": return call(n);
+    }
+    throw err("Не получилось вычислить формулу");
+  }
+  function flatNums(args) { const out = []; args.forEach((a) => { const v = ev(a); if (Array.isArray(v)) v.forEach((x) => isNum(x) && out.push(x)); else if (v !== null) out.push(toNum(v)); }); return out; }
+  function call(n) {
+    const A = n.args, need = (k, m) => { if (A.length < k || (m !== undefined && A.length > m)) throw err("У функции " + FN_RU[n.name] + " неверное число аргументов"); };
+    switch (n.name) {
+      case "SUM": need(1); return flatNums(A).reduce((s, x) => s + x, 0);
+      case "AVERAGE": { need(1); const v = flatNums(A); if (!v.length) throw err("#ДЕЛ/0!"); return v.reduce((s, x) => s + x, 0) / v.length; }
+      case "MAX": need(1); return Math.max(...flatNums(A));
+      case "MIN": need(1); return Math.min(...flatNums(A));
+      case "COUNT": need(1); return A.reduce((s, a) => { const v = ev(a); return s + (Array.isArray(v) ? v.filter(isNum).length : isNum(v) ? 1 : 0); }, 0);
+      case "IF": { need(2, 3); const c = toBool(ev(A[0])); const r = c ? ev(A[1]) : (A.length > 2 ? ev(A[2]) : false); return r === null ? 0 : r; }
+      case "AND": need(1); return A.map((a) => ev(a)).flat().every((v) => toBool(v));
+      case "OR": need(1); return A.map((a) => ev(a)).flat().some((v) => toBool(v));
+      case "NOT": need(1, 1); return !toBool(ev(A[0]));
+      case "COUNTIF": { need(2, 2); if (A[0].t !== "range" && A[0].t !== "ref") throw err("Первый аргумент СЧЕТЕСЛИ — диапазон ячеек"); const r = [].concat(ev(A[0])), c = ev(A[1]); return r.filter((v) => critTest(c, v)).length; }
+      case "SUMIF": {
+        need(2, 3); if (A[0].t !== "range" && A[0].t !== "ref") throw err("Первый аргумент СУММЕСЛИ — диапазон ячеек");
+        const r = [].concat(ev(A[0])), c = ev(A[1]); const s = A.length > 2 ? [].concat(ev(A[2])) : r;
+        return r.reduce((acc, v, i) => acc + (critTest(c, v) && isNum(s[i]) ? s[i] : 0), 0);
+      }
+    }
+    throw err("Функция не поддерживается");
+  }
+  return ev(ast);
+}
+function same(a, b) {
+  if (isNum(a) && isNum(b)) return Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+  if (typeof a === "string" && typeof b === "string") return canonText(a) === canonText(b);
+  return a === b;
+}
+function refStr(r) { return (r.ac ? "$" : "") + r.col + (r.ar ? "$" : "") + r.row; }
+function rangeKey(n) { if (!n) return ""; if (n.t === "range") return n.a.col + n.a.row + ":" + n.b.col + n.b.row; if (n.t === "ref") return n.r.col + n.r.row; return "?"; }
+function shiftFormula(f, dr, dc) {
+  let out = "", i = 0; const s = prep(f);
+  while (i < s.length) {
+    if (s[i] === '"') { const j = s.indexOf('"', i + 1); out += s.slice(i, j + 1); i = j + 1; continue; }
+    const m = s.slice(i).match(/^(\$?)([A-Z]{1,2})(\$?)(\d+)/);
+    if (m && !/[A-Za-zА-Яа-я]/.test(s[i - 1] || "")) {
+      const col = m[1] ? m[2] : colStr(colNum(m[2]) + dc), row = m[3] ? +m[4] : +m[4] + dr;
+      out += m[1] + col + m[3] + row; i += m[0].length; continue;
+    }
+    out += s[i++];
+  }
+  return out;
+}
+function normFormulaText(f) { // для сравнения адресов: без пробелов вне кавычек, верхний регистр, кириллица → латиница в адресах
+  try { const s = prep(f); let out = "", q = false; for (const ch of s) { if (ch === '"') q = !q; if (!q && ch === " ") continue; out += q ? ch : ch.toUpperCase(); } return out.replace(/(\$?)([АВСЕНКМОРТХ]{1,2})(\$?)(\d+)/g, (m0, a, c, b, d) => a + toLatRef(c) + b + d); } catch (e) { return f; }
+}
+/* ======================= ВСПОМОГАТЕЛЬНОЕ ======================= */
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = (v) => { if (typeof v === "boolean") return v ? "ИСТИНА" : "ЛОЖЬ"; if (isNum(v)) { const r = Math.round(v * 10000) / 10000; if (Number.isInteger(r) && Math.abs(r) >= 10000) return r.toLocaleString("ru-RU").replace(/\u00a0/g, " "); return String(r).replace(".", ","); } return String(v); };
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const C = (s) => "<code>" + esc(s) + "</code>";
+function parseUserNumber(s) {
+  s = String(s).trim().replace(/[\s\u00a0]/g, "").replace(",", ".");
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return null; return parseFloat(s);
+}
+function sheetHTML(cols, rows, opt = {}) {
+  // rows: array of arrays (first row = header text), startRow default 1; opt.hl = "E2"
+  const start = opt.start || 1, c0 = opt.col0 || 1;
+  let h = '<div class="sheet-box"><table class="sheet"><tr><th></th>' + cols.map((_, i) => "<th>" + colStr(c0 + i) + "</th>").join("") + "</tr>";
+  rows.forEach((r, ri) => {
+    h += "<tr><th>" + (start + ri) + "</th>";
+    r.forEach((v, ci) => {
+      const addr = colStr(c0 + ci) + (start + ri);
+      const cls = [opt.hl && opt.hl.includes(addr) ? "hl" : "", ri === 0 && opt.header !== false ? "h" : "", isNum(v) ? "n" : ""].filter(Boolean).join(" ");
+      h += '<td class="' + cls + '">' + (opt.hl && opt.hl.includes(addr) && (v === "" || v === null || v === undefined) ? "?" : esc(v === null || v === undefined ? "" : fmt(v))) + "</td>";
+    });
+    h += "</tr>";
+  });
+  return h + "</table></div>";
+}
+function envFrom(rows, start = 1, c0 = 1) { const e = {}; rows.forEach((r, ri) => r.forEach((v, ci) => { if (v !== "" && v !== null && v !== undefined) e[colStr(c0 + ci) + (start + ri)] = v; })); return e; }
+
+/* ===== Проверка «записать формулу»: эквивалентность на нескольких наборах данных + разбор по частям ===== */
+function checkFormula(input, spec) {
+  // spec: { expected, envs:[...], parts:(ast)=>[{label,ok}], require:[fn names], pts }
+  let ast;
+  try { ast = parse(input); }
+  catch (e) {
+    if (e.comma && e.ast && spec.parts) { const parts = spec.parts(e.ast); return { ok: false, score: Math.max(0, parts.filter((p) => p.ok).length - 1), max: spec.pts, parts, msg: e.message }; }
+    return { ok: false, score: 0, max: spec.pts, parts: [], msg: e.message };
+  }
+  const exp = parse(spec.expected);
+  let equal = true, evalErr = null;
+  for (const env of spec.envs) {
+    let a, b; b = evaluate(exp, env);
+    try { a = evaluate(ast, env); } catch (e) { evalErr = e.message; equal = false; break; }
+    if (Array.isArray(a) || !same(a, b)) { equal = false; break; }
+  }
+  if (equal && spec.require) { for (const r of spec.require) if (!usesFn(ast, r)) { equal = false; evalErr = "Ответ совпал, но в задании нужно использовать функцию " + FN_RU[r]; } }
+  if (equal && spec.strict && spec.parts && !spec.parts(ast).every((p) => p.ok)) { equal = false; evalErr = "Проверь условие: на других данных формула даст другой ответ (например, когда значение ровно на границе)."; }
+  if (equal && spec.needRefs && !hasRef(ast)) { equal = false; evalErr = "Формула должна ссылаться на ячейки, а не содержать готовые числа"; }
+  if (equal) return { ok: true, score: spec.pts, max: spec.pts, parts: spec.parts ? spec.parts(ast).map((p) => ({ ...p, ok: true })) : [] };
+  const parts = spec.parts ? spec.parts(ast) : [];
+  const score = Math.min(spec.pts - 1, parts.filter((p) => p.ok).length);
+  return { ok: false, score: Math.max(0, score), max: spec.pts, parts, msg: evalErr || "Формула даёт другой результат." };
+}
+function usesFn(ast, name) { let f = false; (function w(n) { if (!n || f) return; if (n.t === "fn") { if (n.name === name) f = true; n.args.forEach(w); } if (n.t === "bin") { w(n.l); w(n.r); } if (n.e) w(n.e); })(ast); return f; }
+function hasRef(ast) { let f = false; (function w(n) { if (!n || f) return; if (n.t === "ref" || n.t === "range") f = true; if (n.t === "fn") n.args.forEach(w); if (n.t === "bin") { w(n.l); w(n.r); } if (n.e) w(n.e); })(ast); return f; }
+function critEquivalent(userNode, expCrit, probes, env) {
+  let uc; try { uc = evaluate(userNode, env); } catch (e) { return false; }
+  if (Array.isArray(uc)) return false;
+  return probes.every((p) => critTest(uc, p) === critTest(expCrit, p));
+}
+function partsCountSum(fnName, exp) {
+  // exp: { range, crit, sumRange, probes, env }
+  return (ast) => {
+    const top = ast && ast.t === "fn" ? ast : null;
+    const parts = [{ label: "функция " + FN_RU[fnName], ok: !!top && top.name === fnName }];
+    const a = top ? top.args : [];
+    parts.push({ label: exp.sumRange ? "диапазон условия " + exp.range : "диапазон " + exp.range, ok: rangeKey(a[0]) === exp.range });
+    parts.push({ label: "условие " + exp.critLabel, ok: !!a[1] && critEquivalent(a[1], exp.crit, exp.probes, exp.env) });
+    if (exp.sumRange) parts.push({ label: "диапазон суммирования " + exp.sumRange, ok: a.length > 2 ? rangeKey(a[2]) === exp.sumRange : rangeKey(a[0]) === exp.sumRange });
+    return parts;
+  };
+}
+function partsIf(exp) {
+  // exp: { inner: "AND"/"OR"/"NOT", condExpected: string formula of inner, outs:[a,b], envs }
+  return (ast) => {
+    const top = ast && ast.t === "fn" && ast.name === "IF" ? ast : null;
+    const parts = [{ label: "функция ЕСЛИ", ok: !!top }];
+    const c = top ? top.args[0] : null;
+    parts.push({ label: "функция " + FN_RU[exp.inner], ok: !!c && c.t === "fn" && c.name === exp.inner });
+    let condOk = false;
+    if (c) { try { const ce = parse(exp.condExpected); condOk = exp.envs.every((e) => same(toBool(evaluate(c, e)), evaluate(ce, e))); } catch (e) { condOk = false; } }
+    parts.push({ label: exp.condLabel, ok: condOk });
+    const o = top ? top.args.slice(1) : [];
+    parts.push({ label: "значения «" + exp.outs[0] + "» и «" + exp.outs[1] + "» в кавычках", ok: o.length === 2 && o[0].t === "str" && o[1].t === "str" && canonText(o[0].v) === canonText(exp.outs[0]) && canonText(o[1].v) === canonText(exp.outs[1]) });
+    return parts;
+  };
+}
+
+/* ======================= ГЕНЕРАТОРЫ ЗАДАНИЙ ======================= */
+const FORMATS = ["Числовой", "Денежный", "Дата", "Время", "Процентный", "Текстовый"];
+const p2 = (n) => String(n).padStart(2, "0");
+const thousands = (n) => (n >= 1000 ? Math.floor(n / 1000) + " " + String(n % 1000).padStart(3, "0") : String(n));
+const TEXT_WORDS = ["Алматы", "Астана", "Абай жолы", "Да", "Нет", "Тетрадь", "Школа", "Класс", "Учитель", "Ручка", "Книга", "Портфель", "Кабинет", "Урок", "Каникулы", "Шымкент", "Караганда", "Футбол", "Зима", "Весна", "Отлично", "Проект", "Олимпиада", "Библиотека", "Молоко", "Хлеб", "Яблоки", "Кот", "Привет", "Итого"];
+const FMT_VALUES = {
+  "Числовой": () => pick([() => String(rnd(1, 999)), () => rnd(0, 99) + "," + rnd(1, 99), () => thousands(rnd(1000, 99999)) + "," + p2(rnd(1, 99)), () => String(rnd(1000, 99999))])(),
+  "Денежный": () => thousands(rnd(10, 99999)) + "," + pick(["00", "50", "99", "25", "75"]) + " " + pick(["₸", "₸", "$", "€"]),
+  "Дата": () => p2(rnd(1, 28)) + "." + p2(rnd(1, 12)) + "." + rnd(2024, 2030),
+  "Время": () => p2(rnd(0, 23)) + ":" + p2(rnd(0, 59)) + pick(["", ":" + p2(rnd(0, 59))]),
+  "Процентный": () => pick([() => rnd(1, 100) + "%", () => rnd(1, 99) + "," + rnd(1, 9) + "%"])(),
+  "Текстовый": () => pick([() => pick(TEXT_WORDS), () => rnd(5, 11) + pick(["А", "Б", "В", "Г", "Д"]), () => pick(TEXT_WORDS) + " " + rnd(1, 99)])(),
+};
+const FMT_USE = [["цену товара в тенге", "Денежный"], ["день рождения ученика", "Дата"], ["долю выполненного задания", "Процентный"], ["время начала урока", "Время"], ["название города", "Текстовый"], ["количество учеников в классе", "Числовой"], ["дату экскурсии", "Дата"], ["скидку в магазине", "Процентный"], ["фамилию участника", "Текстовый"], ["стоимость билета в долларах", "Денежный"]];
+
+const GEN = {
+  /* ---------- 7.1.1.1 ---------- */
+  fmtValue() {
+    const f = pick(FORMATS), v = FMT_VALUES[f]();
+    return { co: "7.1.1.1", kind: "Определи формат", pts: 1, type: "choice", options: FORMATS,
+      prompt: "В ячейке отображается значение " + C(v) + ". Какой формат данных установлен для этой ячейки?",
+      answer: f, hint: "Посмотри на знаки: ₸ $ € — деньги, точки между числами — дата, двоеточие — время, % — проценты, буквы — текст.",
+      solution: "Формат: <b>" + f.toLowerCase() + "</b>." };
+  },
+  fmtUse() {
+    const [what, f] = pick(FMT_USE);
+    return { co: "7.1.1.1", kind: "Выбери формат", pts: 1, type: "choice", options: FORMATS,
+      prompt: "Какой формат данных нужен, чтобы хранить <b>" + what + "</b>?", answer: f,
+      hint: "Подумай, как это значение выглядит в таблице: число, сумма денег, дата, время, процент или слово.", solution: "Нужен формат <b>" + f.toLowerCase() + "</b>." };
+  },
+  fmtTable() {
+    const fs = shuffle(FORMATS).slice(0, 4); const letters = ["A", "B", "C", "D"];
+    const rows = fs.map((f, i) => ({ col: letters[i], val: FMT_VALUES[f](), f }));
+    return { co: "7.1.1.1", kind: "Как на СОР", pts: 2, type: "fmt4", rows,
+      prompt: "Определите форматы данных, установленные для ячеек в следующих примерах.",
+      hint: "1 балл за каждые два верных ответа — как в схеме СОР.", solution: rows.map((r) => r.col + " — " + r.f.toLowerCase()).join("; ") + "." };
+  },
+  /* ---------- 7.1.1.2 ---------- */
+  arithValue() {
+    const b = rnd(2, 5), a = b * rnd(2, 6);
+    const tpl = pick(["=A1+B1*2", "=(A1+B1)*2", "=A1^2-B1", "=A1/B1+B1", "=A1*B1-A1", "=A1-B1^2", "=(A1-B1)/B1", "=A1^B1/A1"]);
+    const env = { A1: a, B1: b }; const v = evaluate(parse(tpl), env);
+    return { co: "7.1.1.2", kind: "Найди значение", pts: 1, type: "number",
+      prompt: "В ячейке A1 записано " + a + ", в B1 — " + b + ". Определите значение формулы " + C(tpl) + ".",
+      sheet: sheetHTML(["A", "B"], [[a, b]], { header: false }), answer: v,
+      hint: "Порядок действий как в математике: сначала скобки, потом ^ (степень), потом * и /, потом + и −.",
+      solution: "Ответ: <b>" + fmt(v) + "</b>." };
+  },
+  writeArith() {
+    const sc = pick([
+      { title: "Покупка", head: ["Товар", "Цена, тг", "Кол-во", "Стоимость"], row: () => [pick(["Тетрадь", "Ручка", "Альбом"]), rnd(15, 60) * 10, rnd(2, 25), ""], cell: "D2", task: "вычисляет стоимость: цену умножить на количество", exp: "=B2*C2" },
+      { title: "Оценки", head: ["Ученик", "СОР 1", "СОР 2", "СОР 3", "Среднее"], row: () => [pick(["Айдана", "Тимур", "Мира"]), rnd(5, 15), rnd(5, 15), rnd(5, 15), ""], cell: "E2", task: "вычисляет среднее арифметическое трёх оценок за СОР", exp: "=(B2+C2+D2)/3" },
+      { title: "Скидка", head: ["Товар", "Цена, тг", "Скидка, %", "Сумма скидки"], row: () => [pick(["Рюкзак", "Кеды", "Куртка"]), rnd(50, 200) * 100, pick([5, 10, 15, 20]), ""], cell: "D2", task: "вычисляет сумму скидки в тенге: цену умножить на процент скидки и разделить на 100", exp: "=B2*C2/100" },
+      { title: "Комната", head: ["Комната", "Длина, м", "Ширина, м", "Периметр, м"], row: () => [pick(["Класс", "Кабинет", "Спортзал"]), rnd(4, 12), rnd(3, 9), ""], cell: "D2", task: "вычисляет периметр прямоугольника: 2 × (длина + ширина)", exp: "=2*(B2+C2)" },
+      { title: "Площадь квадрата", head: ["Участок", "Сторона, м", "Площадь, м²"], row: () => [pick(["Клумба", "Площадка", "Грядка"]), rnd(3, 15), ""], cell: "C2", task: "вычисляет площадь квадрата: сторону возвести во вторую степень (используй знак ^)", exp: "=B2^2" },
+    ]);
+    const row = sc.row(); const rows = [sc.head, row];
+    const envs = [envFrom(rows)]; for (let k = 0; k < 4; k++) { const r2 = row.map((v) => (isNum(v) ? rnd(2, 99) : v)); envs.push(envFrom([sc.head, r2])); }
+    return { co: "7.1.1.2", kind: "Запиши формулу", pts: 1, type: "formula", cell: sc.cell,
+      prompt: "Таблица «" + sc.title + "». Запишите формулу для ячейки <b>" + sc.cell + "</b>, которая " + sc.task + ".",
+      sheet: sheetHTML(sc.head, rows, { hl: [sc.cell] }),
+      spec: { expected: sc.exp, envs, pts: 1, needRefs: true },
+      hint: "Используй адреса ячеек, а не числа из таблицы. Тогда формула пересчитается сама, если данные изменятся.",
+      solution: "Например: " + C(sc.exp) + ". Подойдёт любая формула с тем же результатом." };
+  },
+  simpleFn() {
+    const vals = Array.from({ length: 5 }, () => rnd(5, 60));
+    const k = pick([["SUM", "сумму всех чисел"], ["AVERAGE", "среднее значение"], ["MAX", "наибольшее число"], ["MIN", "наименьшее число"]]);
+    const rows = [["День", "Книг, шт"], ...["Пн", "Вт", "Ср", "Чт", "Пт"].map((d, i) => [d, vals[i]])];
+    const exp = "=" + FN_RU[k[0]] + "(B2:B6)";
+    const envs = [envFrom(rows)]; for (let j = 0; j < 4; j++) envs.push(envFrom([rows[0], ...rows.slice(1).map((r) => [r[0], rnd(1, 99)])]));
+    return { co: "7.1.1.2", kind: "Запиши формулу", pts: 1, type: "formula", cell: "B7",
+      prompt: "Запишите формулу для ячейки <b>B7</b>, которая находит <b>" + k[1] + "</b> в диапазоне B2:B6.",
+      sheet: sheetHTML(["A", "B"], [...rows, ["Итог", ""]], { hl: ["B7"] }),
+      spec: { expected: exp, envs, pts: 1, require: [k[0]] },
+      hint: "Подбери функцию по смыслу: СУММ, СРЗНАЧ, МАКС или МИН. Диапазон пишется через двоеточие.",
+      solution: "Ответ: " + C(exp) + "." };
+  },
+  dataType() {
+    const T = pick([["25", "Число"], ["3,14", "Число"], ["-12", "Число"], ["Алматы", "Текст"], ["7А", "Текст"], ["Тетрадь", "Текст"], ["=B2*C2", "Формула"], ["=СУММ(A1:A5)", "Формула"], ["=A1+5", "Формула"],
+      ["ИСТИНА", "Логическое значение"], ["ЛОЖЬ", "Логическое значение"], ["01.09.2026", "Дата"], ["31.12.2025", "Дата"], ["08:30", "Время"], ["18:45:30", "Время"]]);
+    return { co: "7.1.1.1", kind: "Тип данных", pts: 1, type: "choice", options: ["Число", "Текст", "Дата", "Время", "Логическое значение", "Формула"],
+      prompt: "В ячейку ввели " + C(T[0]) + ". Какой тип данных хранится в ячейке?", answer: T[1],
+      hint: "Знак = в начале — формула. ИСТИНА и ЛОЖЬ — логические значения. Буквы — текст. Точки между числами — дата, двоеточие — время.",
+      solution: "Это <b>" + T[1].toLowerCase() + "</b>." };
+  },
+  fmtShow() {
+    const t = pick([
+      { v: "0,25", f: "Процентный", ok: "25%", bad: ["0,25%", "2500%", "0,25"] },
+      { v: "0,5", f: "Процентный", ok: "50%", bad: ["0,5%", "5%", "500%"] },
+      { v: "1", f: "Процентный", ok: "100%", bad: ["1%", "10%", "0,01%"] },
+      { v: "2500", f: "Денежный", ok: "2 500,00 ₸", bad: ["2500%", "25,00 ₸", "2 500"] },
+      { v: "750", f: "Денежный", ok: "750,00 ₸", bad: ["7,50 ₸", "750%", "0,75 ₸"] },
+      { v: "3,14159", f: "Числовой (2 знака после запятой)", ok: "3,14", bad: ["3,1", "3,142", "314%"] },
+      { v: "12,5", f: "Числовой (0 знаков после запятой)", ok: "13", bad: ["12", "12,5", "125"] },
+    ]);
+    return { co: "7.1.1.1", kind: "Как изменится вид", pts: 1, type: "choice", options: shuffle([t.ok, ...t.bad]),
+      prompt: "В ячейку ввели число " + C(t.v) + " и установили формат <b>" + t.f.toLowerCase() + "</b>. Что будет видно в ячейке?", answer: t.ok,
+      hint: "Формат меняет только вид числа, а не само число. Процентный формат умножает вид на 100 и добавляет %. Денежный добавляет знак валюты и два знака после запятой.",
+      solution: "В ячейке будет видно " + C(t.ok) + ", а само число осталось " + C(t.v) + "." };
+  },
+  simpleValue() {
+    for (let k = 0; k < 50; k++) { const q = GEN._simpleValue(); if (Number.isInteger(q.answer * 2)) return q; }
+    return GEN._simpleValue();
+  },
+  _simpleValue() {
+    const n = Array.from({ length: 5 }, () => rnd(2, 40)); const withText = Math.random() < 0.4; if (withText) n[rnd(0, 4)] = "нет";
+    const rows = [["Ученик", "Баллы"], ...["Алия", "Бекзат", "Дана", "Ержан", "Мира"].map((x, i) => [x, n[i]])];
+    const fn = pick(withText ? ["СУММ", "МАКС", "МИН", "СЧЁТ", "СРЗНАЧ"] : ["СУММ", "МАКС", "МИН", "СРЗНАЧ", "СЧЁТ"]);
+    const f = "=" + fn + "(B2:B6)"; const v = evaluate(parse(f), envFrom(rows));
+    return { co: "7.1.1.2", kind: "Найди значение", pts: 1, type: "number",
+      prompt: "Определите значение формулы " + C(f) + ".", sheet: sheetHTML(["A", "B"], rows), answer: v,
+      hint: "СУММ складывает, СРЗНАЧ — сумма, делённая на количество чисел, МАКС — наибольшее, МИН — наименьшее, СЧЁТ — сколько ячеек с числами. Текст эти функции пропускают.",
+      solution: "Ответ: <b>" + fmt(v) + "</b>." + (withText ? " Ячейку со словом «нет» функция пропускает." : "") };
+  },
+  /* ---------- 7.1.1.3 ---------- */
+  copyRef() {
+    const t = pick([
+      { src: "C2", f: "=A2*$B$1" }, { src: "C2", f: "=B2+$F$1" }, { src: "D3", f: "=B3+C$1" }, { src: "C2", f: "=$A2*B$1" },
+      { src: "D2", f: "=B2*C2" }, { src: "C3", f: "=$B$2*A3" }, { src: "E2", f: "=$C2+D$1" }, { src: "D2", f: "=B$1*$A2" },
+    ]);
+    const dr = rnd(1, 4), dc = pick([0, 0, 1, 2]);
+    const sc = colNum(t.src.match(/[A-Z]+/)[0]), sr = +t.src.match(/\d+/)[0];
+    const dest = colStr(sc + dc) + (sr + dr), exp = shiftFormula(t.f, dr, dc);
+    return { co: "7.1.1.3", kind: "Скопируй формулу", pts: 1, type: "formula", cell: dest, plain: true,
+      prompt: "В ячейке " + C(t.src) + " записана формула " + C(t.f) + ". Её скопировали в ячейку <b>" + dest + "</b>. Какая формула будет в " + dest + "?",
+      exp, hint: "Посчитай сдвиг: на сколько строк и столбцов переместилась формула. Без $ адрес сдвигается на столько же, с $ — та часть, перед которой стоит $, не меняется.",
+      solution: "Сдвиг: " + dr + " " + (dr === 1 ? "строка" : dr < 5 ? "строки" : "строк") + " вниз" + (dc ? ", " + dc + " " + (dc === 1 ? "столбец" : "столбца") + " вправо" : "") + ". Ответ: " + C(exp) + "." };
+  },
+  refType() {
+    const kinds = [["Относительная", () => pick(["B", "C", "D", "A"]) + rnd(2, 9)], ["Абсолютная", () => "$" + pick(["B", "C", "F"]) + "$" + rnd(1, 9)], ["Смешанная", () => pick(["$" + pick(["A", "C"]) + rnd(2, 9), pick(["B", "D"]) + "$" + rnd(1, 5)])]];
+    const [k, g] = pick(kinds); const r = g();
+    return { co: "7.1.1.3", kind: "Тип ссылки", pts: 1, type: "choice", options: ["Относительная", "Абсолютная", "Смешанная"],
+      prompt: "Какой тип у ссылки " + C(r) + "?", answer: k,
+      hint: "Нет знака $ — относительная. $ перед буквой и перед цифрой — абсолютная. $ только в одном месте — смешанная.",
+      solution: "Ссылка " + C(r) + " — <b>" + k.toLowerCase() + "</b>." };
+  },
+  fixRef() {
+    const rate = pick([450, 470, 520, 95]); const cur = rate > 200 ? "доллар" : "рубль";
+    const rows = [["Курс", rate, ""], ["Товар", "Цена, " + (rate > 200 ? "$" : "₽"), "Цена, тг"], ["Наушники", rnd(10, 90), ""], ["Флешка", rnd(5, 30), ""], ["Мышь", rnd(8, 40), ""]];
+    const envs = [envFrom(rows)]; for (let k = 0; k < 3; k++) envs.push(envFrom([["Курс", rnd(80, 600), ""], rows[1], ["x", rnd(1, 99), ""], ["y", rnd(1, 99), ""], ["z", rnd(1, 99), ""]]));
+    return { co: "7.1.1.3", kind: "Ссылка с $", pts: 1, type: "formula", cell: "C3", copyCheck: { dr: 2, target: "C5", expected: "=B5*$B$1", envs },
+      prompt: "В B1 записан курс (1 " + cur + " = " + rate + " тг). Запишите формулу для <b>C3</b>, которая переводит цену из B3 в тенге так, чтобы её можно было протянуть до C5.",
+      sheet: sheetHTML(["A", "B", "C"], rows, { hl: ["C3"], header: false }),
+      hint: "Ссылка на курс не должна сдвигаться при протягивании — закрепи её знаком $.",
+      solution: "Ответ: " + C("=B3*$B$1") + " (подходит и " + C("=B3*B$1") + ")." };
+  },
+  /* ---------- 7.4.2.1 ---------- */
+  logicValue() {
+    const fn = pick(["И", "ИЛИ"]); const a = rnd(5, 30), b = rnd(1, 20);
+    const t1 = rnd(5, 25), t2 = rnd(3, 18);
+    const o1 = pick([">", "<", ">="]), o2 = pick(["<", ">", "<="]);
+    const yes = pick(["A1-B1", "A1+B1", "A1*B1"]), no = pick(["A1+B1", "A1*2", "B1*2"].filter((x) => x !== yes));
+    const f = "=ЕСЛИ(" + fn + "(A1" + o1 + t1 + ";B1" + o2 + t2 + ");" + yes + ";" + no + ")";
+    const swap = Math.random() < 0.4, f2 = swap ? f.replace("ЕСЛИ(" + fn, "ЕСЛИ(" + (fn === "И" ? "ИЛИ" : "И")) : f;
+    const v = evaluate(parse(f2), { A1: a, B1: b });
+    const c1 = evaluate(parse("=A1" + o1 + t1), { A1: a }), c2 = evaluate(parse("=B1" + o2 + t2), { B1: b });
+    return { co: "7.4.2.1", kind: "Найди значение", pts: 1, type: "number",
+      prompt: "В ячейке C1 записана формула " + C(f) + ". Даны значения A1 = " + a + ", B1 = " + b + "." + (swap ? " Определите значение C1, если функцию <b>" + fn + "</b> заменить на <b>" + (fn === "И" ? "ИЛИ" : "И") + "</b>." : " Определите значение C1."),
+      answer: v, hint: "Сначала реши каждое условие: ИСТИНА или ЛОЖЬ. И — нужны оба, ИЛИ — хватит одного. Потом выбери, какое из двух вычислений сделать.",
+      solution: "Условия: A1" + o1 + t1 + " — " + fmt(c1) + ", B1" + o2 + t2 + " — " + fmt(c2) + ". Ответ: <b>" + fmt(v) + "</b>." };
+  },
+  logicBool() {
+    const f = pick([() => "=И(" + rnd(2, 9) + ">" + rnd(2, 9) + ";" + rnd(2, 9) + "<" + rnd(2, 9) + ")", () => "=ИЛИ(" + rnd(2, 9) + ">" + rnd(2, 9) + ";" + rnd(2, 9) + "<" + rnd(2, 9) + ")",
+      () => "=НЕ(" + rnd(2, 9) + ">=" + rnd(2, 9) + ")", () => "=НЕ(ИЛИ(" + rnd(2, 9) + ">" + rnd(2, 9) + ";" + rnd(2, 9) + "<" + rnd(2, 9) + "))", () => "=НЕ(И(" + rnd(2, 9) + ">" + rnd(1, 5) + ";" + rnd(2, 9) + "<" + rnd(5, 9) + "))"])();
+    const v = evaluate(parse(f), {});
+    return { co: "7.4.2.1", kind: "Логическое значение", pts: 1, type: "choice", options: ["ИСТИНА", "ЛОЖЬ"],
+      prompt: "В ячейку A1 введена формула " + C(f) + ". Какое логическое значение появится в A1?", answer: v ? "ИСТИНА" : "ЛОЖЬ",
+      hint: "Реши каждое сравнение отдельно. НЕ меняет ответ на противоположный.", solution: "Ответ: <b>" + fmt(v) + "</b>." };
+  },
+  writeIf() {
+    const fn = pick(["AND", "OR"]);
+    const c1 = pick([["равна 5", "C2=5"], ["не ниже 4", "C2>=4"], ["больше 3", "C2>3"], ["не ниже 3", "C2>=3"]]);
+    const c2 = pick([["меньше 5", "D2<5"], ["меньше 10", "D2<10"], ["не больше 6", "D2<=6"], ["равно 0", "D2=0"]]);
+    const outs = pick([["допущен", "не допущен"], ["зачёт", "незачёт"], ["да", "нет"], ["приглашён", "не приглашён"]]);
+    const ru = fn === "AND" ? "И" : "ИЛИ";
+    const exp = "=ЕСЛИ(" + ru + "(" + c1[1] + ";" + c2[1] + ");\"" + outs[0] + "\";\"" + outs[1] + "\")";
+    const head = ["Ученик", "Класс", "Оценка", "Пропуски", "Статус"];
+    const rows = [head, ["Айдана", "7А", rnd(2, 5), rnd(0, 14), ""], ["Тимур", "7Б", rnd(2, 5), rnd(0, 14), ""], ["Мира", "7А", rnd(2, 5), rnd(0, 14), ""]];
+    const envs = []; for (let c = 2; c <= 5; c++) for (const d of [0, 3, 4, 5, 6, 7, 9, 10, 12]) envs.push({ C2: c, D2: d });
+    return { co: "7.4.2.1", kind: "Как на СОР", pts: 4, type: "formula", cell: "E2",
+      prompt: "Напишите формулу для ячейки <b>E2</b>: ученик получает статус <b>«" + outs[0] + "»</b>, если его <b>оценка " + c1[0] + "</b> " + ru + " количество <b>пропусков " + c2[0] + "</b>, иначе — <b>«" + outs[1] + "»</b>.",
+      sheet: sheetHTML(head, rows, { hl: ["E2"] }),
+      spec: { expected: exp, envs, pts: 4, parts: partsIf({ inner: fn, condExpected: "=" + ru + "(" + c1[1] + ";" + c2[1] + ")", condLabel: "оба условия " + c1[1] + " и " + c2[1], outs, envs }) },
+      hint: "Схема: =ЕСЛИ(" + ru + "(условие1;условие2);\"да-ответ\";\"нет-ответ\"). Оценка — в C2, пропуски — в D2.",
+      solution: "Ответ: " + C(exp) + "." };
+  },
+  writeNot() {
+    const t = pick([50, 60, 3, 70]); const isMark = t < 10;
+    const outs = pick([["пересдача", "сдал"], ["нужна помощь", "готов"]]);
+    const exp = "=ЕСЛИ(НЕ(B2>=" + t + ");\"" + outs[0] + "\";\"" + outs[1] + "\")";
+    const rows = [["Ученик", isMark ? "Оценка" : "Баллы", "Итог"], ["Арман", isMark ? rnd(2, 5) : rnd(30, 95), ""], ["Сауле", isMark ? rnd(2, 5) : rnd(30, 95), ""]];
+    const envs = []; for (let v = 0; v <= 100; v += isMark ? 1 : 5) envs.push({ B2: isMark ? Math.min(v, 5) : v });
+    return { co: "7.4.2.1", kind: "Функция НЕ", pts: 4, type: "formula", cell: "C2",
+      prompt: "Запишите формулу для <b>C2</b> с функцией <b>НЕ</b>: «" + outs[0] + "», если НЕ выполнено условие «" + (isMark ? "оценка" : "баллов") + " не меньше " + t + "», иначе — «" + outs[1] + "».",
+      sheet: sheetHTML(rows[0], rows, { hl: ["C2"] }),
+      spec: { expected: exp, envs, pts: 4, require: ["NOT"], parts: partsIf({ inner: "NOT", condExpected: "=НЕ(B2>=" + t + ")", condLabel: "условие НЕ(B2>=" + t + ")", outs, envs }) },
+      hint: "НЕ ставится внутрь ЕСЛИ на место условия: =ЕСЛИ(НЕ(B2>=" + t + ");…;…).",
+      solution: "Ответ: " + C(exp) + "." };
+  },
+  /* ---------- 7.4.2.2 ---------- */
+  ...(() => {
+    function makeTable() {
+      const names = shuffle(["Айдана", "Тимур", "Еркебулан", "Мира", "Арман", "Сауле", "Дияр", "Аружан"]).slice(0, 6);
+      const cls = shuffle(["7А", "7Б", "7А", "7В", "7Б", "7А"]);
+      const kg = names.map(() => rnd(3, 25));
+      const head = ["Класс", "Ученик", "Собрано, кг"];
+      return { head, rows: [head, ...names.map((n, i) => [cls[i], n, kg[i]])] };
+    }
+    function envsFor(tbl) { const e = [envFrom(tbl.rows)]; for (let k = 0; k < 5; k++) e.push(envFrom([tbl.head, ...tbl.rows.slice(1).map((r) => [pick(["7А", "7Б", "7В"]), r[1], rnd(1, 30)])])); return e; }
+    const PROBES = ["7А", "7Б", "7В", "7Г", ...Array.from({ length: 61 }, (_, i) => i / 2)];
+    function numCond() { const t = rnd(6, 15); return pick([[">=" + t, "не менее " + t + " кг"], [">" + t, "больше " + t + " кг"], ["<" + t, "меньше " + t + " кг"], ["<=" + t, "не больше " + t + " кг"]]); }
+    return {
+      writeCountif() {
+        const tbl = makeTable(); const textual = Math.random() < 0.4;
+        const [crit, words] = textual ? (() => { const c = pick(["7А", "7Б"]); return [c, "из " + c]; })() : numCond();
+        const exp = "=СЧЕТЕСЛИ(" + (textual ? "A2:A7" : "C2:C7") + ";\"" + crit + "\")";
+        const envs = envsFor(tbl);
+        return { co: "7.4.2.2", kind: "Как на СОР", pts: 3, type: "formula", cell: "E2",
+          prompt: "Таблица «Сбор макулатуры». Запишите формулу для ячейки <b>E2</b>, которая подсчитает <b>количество учеников</b>" + (textual ? " " + words : ", собравших " + words) + ".",
+          sheet: sheetHTML([...tbl.head, "", "Ответ"], tbl.rows.map((r, i) => [...r, "", i === 0 ? "Ответ" : ""]), { hl: ["E2"] }),
+          spec: { expected: exp, envs, pts: 3, strict: true, parts: partsCountSum("COUNTIF", { range: textual ? "A2:A7" : "C2:C7", crit, critLabel: "\"" + crit + "\"", probes: PROBES, env: envs[0] }) },
+          hint: "=СЧЕТЕСЛИ(где ищем;\"условие\"). Условие со знаком сравнения пишется в кавычках целиком.",
+          solution: "Ответ: " + C(exp) + ". Баллы: 1 — функция, 1 — диапазон, 1 — условие." };
+      },
+      writeSumif() {
+        const tbl = makeTable(); const byClass = Math.random() < 0.65;
+        let exp, words, parts;
+        const envs = envsFor(tbl);
+        if (byClass) {
+          const c = pick(["7А", "7Б", "7В"]); exp = "=СУММЕСЛИ(A2:A7;\"" + c + "\";C2:C7)"; words = "сколько килограммов собрал <b>" + c + "</b>";
+          parts = partsCountSum("SUMIF", { range: "A2:A7", crit: c, critLabel: "\"" + c + "\"", sumRange: "C2:C7", probes: PROBES, env: envs[0] });
+        } else {
+          const [crit, w] = numCond(); exp = "=СУММЕСЛИ(C2:C7;\"" + crit + "\";C2:C7)"; words = "сколько всего килограммов собрали ученики, которые сдали <b>" + w + "</b>";
+          parts = partsCountSum("SUMIF", { range: "C2:C7", crit, critLabel: "\"" + crit + "\"", sumRange: "C2:C7", probes: PROBES, env: envs[0] });
+        }
+        return { co: "7.4.2.2", kind: "Как на СОР", pts: 4, type: "formula", cell: "F2",
+          prompt: "Таблица «Сбор макулатуры». Запишите формулу для ячейки <b>F2</b>, которая вычисляет, " + words + ".",
+          sheet: sheetHTML([...tbl.head, "", "", "Ответ"], tbl.rows.map((r, i) => [...r, "", "", i === 0 ? "Ответ" : ""]), { hl: ["F2"] }),
+          spec: { expected: exp, envs, pts: 4, strict: true, parts },
+          hint: "=СУММЕСЛИ(где проверяем условие;\"условие\";что складываем). Диапазоны одинаковой длины.",
+          solution: "Ответ: " + C(exp) + (byClass ? "" : " (можно и без третьего аргумента: диапазоны совпадают)") + ". Баллы: функция, диапазон условия, условие, диапазон суммирования." };
+      },
+      valueCountSum() {
+        const tbl = makeTable(); const env = envFrom(tbl.rows);
+        const f = pick([() => "=СЧЕТЕСЛИ(A2:A7;\"" + pick(["7А", "7Б", "7В"]) + "\")", () => "=СЧЕТЕСЛИ(C2:C7;\"" + numCond()[0] + "\")", () => "=СУММЕСЛИ(A2:A7;\"" + pick(["7А", "7Б"]) + "\";C2:C7)", () => "=СУММЕСЛИ(C2:C7;\"" + numCond()[0] + "\")"])();
+        const v = evaluate(parse(f), env);
+        return { co: "7.4.2.2", kind: "Найди значение", pts: 1, type: "number",
+          prompt: "Определите значение формулы " + C(f) + ".", sheet: sheetHTML(tbl.head, tbl.rows), answer: v,
+          hint: "Найди строки, которые подходят под условие. СЧЕТЕСЛИ считает такие строки, СУММЕСЛИ складывает их числа.",
+          solution: "Ответ: <b>" + fmt(v) + "</b>." };
+      },
+      fixError() {
+        const tbl = makeTable(); const c = pick(["7А", "7Б"]); const envs = envsFor(tbl);
+        const bug = pick([
+          { wrong: "=СУММЕСЛИ(C2:C7;\"" + c + "\";A2:A7)", why: "перепутаны диапазоны" },
+          { wrong: "=СУММЕСЛИ(A2:A7;" + c + ";C2:C7)", why: "условие без кавычек" },
+          { wrong: "=СУММЕСЛИ(A2:A7,\"" + c + "\",C2:C7)", why: "запятые вместо точки с запятой" },
+          { wrong: "=СЧЕТЕСЛИ(A2:A7;\"" + c + "\";C2:C7)", why: "выбрана не та функция: нужно сложить килограммы" },
+        ]);
+        const exp = "=СУММЕСЛИ(A2:A7;\"" + c + "\";C2:C7)";
+        return { co: "7.4.2.2", kind: "Найди ошибку", pts: 2, type: "formula", cell: "F2",
+          prompt: "Нужно вычислить, сколько килограммов собрал " + c + ". Ученик написал " + C(bug.wrong) + ". Найдите ошибку и запишите правильную формулу.",
+          sheet: sheetHTML(tbl.head, tbl.rows),
+          spec: { expected: exp, envs, pts: 2, strict: true, parts: partsCountSum("SUMIF", { range: "A2:A7", crit: c, critLabel: "\"" + c + "\"", sumRange: "C2:C7", probes: PROBES, env: envs[0] }) },
+          hint: "Проверь по порядку: функция, где ищем, что ищем (в кавычках), что складываем, разделители ;.",
+          solution: "Ошибка: " + bug.why + ". Правильно: " + C(exp) + "." };
+      },
+    };
+  })(),
+};
+
+
+/* ======================= 7.2В: ВСПОМОГАТЕЛЬНОЕ ======================= */
+const canon = (s) => String(s).toUpperCase().replace(/Ё/g, "Е").replace(/\s+/g, " ").trim();
+const ruCmp = (a, b) => String(a).localeCompare(String(b), "ru");
+function plural(n, f) { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? f[0] : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? f[1] : f[2]; }
+function sheetB(rows, opt = {}) {
+  const ncol = rows[0].length;
+  let h = '<div class="sheet-box"><table class="sheet"><tr><th></th>' + rows[0].map((_, i) => "<th>" + colStr(i + 1) + "</th>").join("") + "</tr>";
+  rows.forEach((r, ri) => {
+    h += "<tr><th>" + (ri + 1) + "</th>";
+    for (let ci = 0; ci < ncol; ci++) {
+      const v = r[ci];
+      const sel = (opt.selRow === ri + 1) || (opt.selCol === ci + 1 && (opt.selColHead || ri > 0)) || (opt.selCell && opt.selCell[0] === ri + 1 && opt.selCell[1] === ci + 1);
+      const cls = [sel ? "sel" : "", ri === 0 ? "h" : "", isNum(v) ? "n" : ""].filter(Boolean).join(" ");
+      h += '<td class="' + cls + '">' + esc(v === null || v === undefined ? "" : fmt(v)) + "</td>";
+    }
+    h += "</tr>";
+  });
+  return h + "</table></div>";
+}
+
+/* ======================= ДАННЫЕ ======================= */
+const THEMES = [
+  { title: "Школьная библиотека", fields: ["Книга", "Жанр", "Год издания", "Количество"], names: ["Космос", "Приключения", "Мир животных", "История Казахстана", "Тайны океана", "Легенды", "Древние города", "Звёздное небо", "Великая степь", "Батыры", "Юные изобретатели", "Европа"],
+    cats: ["Научная", "Художественная", "Историческая"], kinds: ["year", "num"], gen: [() => rnd(2010, 2025), () => rnd(3, 20)], unique: [true, false] },
+  { title: "Склад магазина", fields: ["Товар", "Категория", "Цена, тг", "Количество"], names: ["Телефон", "Монитор", "Клавиатура", "Наушники", "Планшет", "Колонка", "Флешка", "Принтер", "Веб-камера", "Роутер", "Ноутбук", "Ежедневник"],
+    cats: ["Компьютеры", "Аудио", "Аксессуары"], kinds: ["num", "num"], gen: [() => rnd(6, 500) * 500, () => rnd(1, 30)], unique: [true, false] },
+  { title: "Спортивные результаты", fields: ["Ученик", "Класс", "Прыжок, см", "Бег 60 м, с"], names: ["Айдана", "Тимур", "Еркебулан", "Мира", "Арман", "Сауле", "Дияр", "Жанель", "Нурлан", "Камила", "Ботагоз", "Ильяс"],
+    cats: ["7А", "7Б", "7В"], kinds: ["num", "num"], gen: [() => rnd(140, 230), () => rnd(80, 125) / 10], unique: [true, true] },
+  { title: "Школьные кружки", fields: ["Кружок", "Направление", "Участников", "Часов в неделю"], names: ["Робототехника", "Шахматы", "Домбра", "Волейбол", "Изо-студия", "Хор", "Театр", "Плавание", "Литературный клуб", "Каратэ", "Юный эколог", "Фотостудия"],
+    cats: ["Наука", "Спорт", "Искусство"], kinds: ["num", "num"], gen: [() => rnd(6, 30), () => rnd(1, 6)], unique: [true, false] },
+];
+function distinctFirst(list, n) { const out = [], seen = new Set(); for (const x of shuffle(list)) { const c = canon(x)[0]; if (!seen.has(c)) { seen.add(c); out.push(x); } if (out.length === n) break; } return out; }
+function uniqueVals(g, n) { const s = new Set(); let guard = 0; while (s.size < n && guard++ < 500) s.add(g()); return [...s]; }
+function makeTable(theme) {
+  const t = theme || pick(THEMES); const n = rnd(6, 8);
+  const names = distinctFirst(t.names, n);
+  let cats; do { cats = names.map(() => pick(t.cats)); } while (new Set(cats).size < 2);
+  const c2 = uniqueVals(t.gen[0], n);
+  const c3 = t.unique[1] ? uniqueVals(t.gen[1], n) : names.map(() => t.gen[1]());
+  const recs = names.map((nm, i) => [nm, cats[i], c2[i], c3[i]]);
+  return { theme: t, head: t.fields, recs, rows: [t.fields, ...recs] };
+}
+const fieldName = (tbl, i) => tbl.head[i];
+
+/* условия фильтра */
+const OPS = { ">": (a, b) => a > b, ">=": (a, b) => a >= b, "<": (a, b) => a < b, "<=": (a, b) => a <= b, "=": (a, b) => a === b, "<>": (a, b) => a !== b };
+function condText(kind, op, v) {
+  if (kind === "year") return { ">": "после " + v + " года", ">=": "не ранее " + v + " года", "<": "до " + v + " года", "<=": "не позднее " + v + " года", "=": "равно " + v, "<>": "не равно " + v }[op];
+  return { ">": "больше " + fmt(v), ">=": "больше или равно " + fmt(v), "<": "меньше " + fmt(v), "<=": "меньше или равно " + fmt(v), "=": "равно " + fmt(v), "<>": "не равно " + fmt(v) }[op];
+}
+const numFieldIdx = (tbl) => pick([2, 3]);
+const kindOf = (tbl, fi) => tbl.theme.kinds[fi - 2];
+function remainList(recs) { return recs.length ? recs.map((r) => r[0]).join(", ") : "ни одной"; }
+
+/* наборы для построения модели */
+const BUILD_SETS = [
+  { intro: "На склад поступила партия товаров:", items: [
+    { f: ["телефон", "телефона", "телефонов"], stem: "ТЕЛЕФ", base: "Телефон", price: () => rnd(90, 200) * 1000 },
+    { f: ["монитор", "монитора", "мониторов"], stem: "МОНИТ", base: "Монитор", price: () => rnd(50, 120) * 1000 },
+    { f: ["клавиатура", "клавиатуры", "клавиатур"], stem: "КЛАВИ", base: "Клавиатура", price: () => rnd(50, 150) * 100 },
+    { f: ["компьютерная мышь", "компьютерные мыши", "компьютерных мышей"], stem: "МЫШ|КОМПЬЮТЕРН", base: "Компьютерная мышь", price: () => rnd(20, 80) * 100 },
+    { f: ["принтер", "принтера", "принтеров"], stem: "ПРИНТ", base: "Принтер", price: () => rnd(40, 90) * 1000 } ] },
+  { intro: "Для кружка робототехники закупили:", items: [
+    { f: ["датчик расстояния", "датчика расстояния", "датчиков расстояния"], stem: "ДАТЧ", base: "Датчик расстояния", price: () => rnd(15, 40) * 100 },
+    { f: ["сервомотор", "сервомотора", "сервомоторов"], stem: "СЕРВО", base: "Сервомотор", price: () => rnd(30, 60) * 100 },
+    { f: ["светодиод", "светодиода", "светодиодов"], stem: "СВЕТОД", base: "Светодиод", price: () => rnd(10, 30) * 10 },
+    { f: ["аккумулятор", "аккумулятора", "аккумуляторов"], stem: "АККУМ", base: "Аккумулятор", price: () => rnd(20, 50) * 100 },
+    { f: ["плата Arduino", "платы Arduino", "плат Arduino"], stem: "ПЛАТ|ARDUINO", base: "Плата Arduino", price: () => rnd(60, 120) * 100 } ] },
+  { intro: "Для класса купили канцтовары:", items: [
+    { f: ["тетрадь", "тетради", "тетрадей"], stem: "ТЕТРАД", base: "Тетрадь", price: () => rnd(10, 40) * 10 },
+    { f: ["ручка", "ручки", "ручек"], stem: "РУЧК", base: "Ручка", price: () => rnd(8, 30) * 10 },
+    { f: ["альбом", "альбома", "альбомов"], stem: "АЛЬБОМ", base: "Альбом", price: () => rnd(40, 120) * 10 },
+    { f: ["карандаш", "карандаша", "карандашей"], stem: "КАРАНД", base: "Карандаш", price: () => rnd(5, 20) * 10 },
+    { f: ["ластик", "ластика", "ластиков"], stem: "ЛАСТИК", base: "Ластик", price: () => rnd(5, 15) * 10 } ] },
+  { intro: "Для спортзала приобрели инвентарь:", items: [
+    { f: ["мяч", "мяча", "мячей"], stem: "МЯЧ", base: "Мяч", price: () => rnd(30, 120) * 100 },
+    { f: ["скакалка", "скакалки", "скакалок"], stem: "СКАКАЛ", base: "Скакалка", price: () => rnd(8, 25) * 100 },
+    { f: ["обруч", "обруча", "обручей"], stem: "ОБРУЧ", base: "Обруч", price: () => rnd(15, 40) * 100 },
+    { f: ["гантель", "гантели", "гантелей"], stem: "ГАНТЕЛ", base: "Гантель", price: () => rnd(20, 60) * 100 },
+    { f: ["коврик для фитнеса", "коврика для фитнеса", "ковриков для фитнеса"], stem: "КОВРИК", base: "Коврик для фитнеса", price: () => rnd(30, 90) * 100 } ] },
+];
+function makeBuild() {
+  const set = pick(BUILD_SETS); const k = pick([3, 3, 4]);
+  const items = shuffle(set.items).slice(0, k).map((it) => { const qty = rnd(2, 20); return { ...it, qty, price: it.price() }; });
+  const parts = items.map((it) => it.qty + " " + plural(it.qty, it.f) + " " + pick(["по цене ", "по "]) + fmt(it.price) + " тг");
+  const text = set.intro + " " + parts.slice(0, -1).join(", ") + " и " + parts[parts.length - 1] + ".";
+  return { text, items };
+}
+
+/* ======================= ГЕНЕРАТОРЫ ======================= */
+const GENB = {
+  /* ---------- 7.1.2.1: запись и поле ---------- */
+  whatSel() {
+    const tbl = makeTable(); const kind = pick(["rec", "field", "head"]);
+    const r = rnd(2, tbl.rows.length), c = rnd(1, 4);
+    const opt = kind === "rec" ? { selRow: r } : kind === "field" ? { selCol: c } : { selCell: [1, c] };
+    const ans = { rec: "Запись", field: "Поле", head: "Заголовок поля" }[kind];
+    const sol = { rec: "Выделена строка " + r + " — все сведения об одном объекте («" + tbl.rows[r - 1][0] + "»). Это <b>запись</b>.", field: "Выделен столбец " + colStr(c) + " — одна характеристика всех объектов («" + tbl.head[c - 1] + "»). Это <b>поле</b>.", head: "Выделено название столбца в строке 1 — <b>заголовок поля</b> «" + tbl.head[c - 1] + "»." }[kind];
+    return { co: "7.1.2.1", kind: "Что выделено?", pts: 1, type: "choice", options: ["Запись", "Поле", "Заголовок поля"],
+      prompt: "Таблица «" + tbl.theme.title + "». Как называется выделенная часть табличной модели?", sheet: sheetB(tbl.rows, opt), answer: ans,
+      hint: "Строка таблицы — сведения об одном объекте. Столбец — одна характеристика всех объектов. Строка 1 — названия столбцов.", solution: sol };
+  },
+  countRF() {
+    const tbl = makeTable(); const what = pick(["rec", "field"]);
+    const ans = what === "rec" ? tbl.recs.length : tbl.head.length;
+    return { co: "7.1.2.1", kind: "Сосчитай", pts: 1, type: "number",
+      prompt: "Таблица «" + tbl.theme.title + "». Сколько <b>" + (what === "rec" ? "записей" : "полей") + "</b> в этой табличной модели?", sheet: sheetB(tbl.rows), answer: ans,
+      hint: what === "rec" ? "Записи — строки с данными. Строку заголовков не считай." : "Поля — столбцы таблицы.",
+      solution: what === "rec" ? "Записей: <b>" + ans + "</b> (строки 2–" + (ans + 1) + "; строка 1 — заголовки)." : "Полей: <b>" + ans + "</b>: " + tbl.head.join(", ") + "." };
+  },
+  textCount() {
+    const b = makeBuild();
+    return { co: "7.1.2.1", kind: "Модель по тексту", pts: 1, type: "number",
+      prompt: "<span class='story'>" + esc(b.text) + "</span>Данные представили в виде таблицы со столбцами «Наименование», «Количество», «Цена за единицу». Сколько <b>записей</b> будет в таблице?", answer: b.items.length,
+      hint: "Одна запись — один товар. Посчитай, сколько разных товаров в тексте.", solution: "Записей: <b>" + b.items.length + "</b> — " + b.items.map((i) => i.base.toLowerCase()).join(", ") + "." };
+  },
+  modelError() {
+    const b = makeBuild(); const kind = pick(["units", "units", "two", "nohead", "none"]);
+    const head = ["Наименование", "Количество", "Цена, тг"];
+    let rows = [head, ...b.items.map((i) => [i.base, i.qty, i.price])];
+    if (kind === "units") { const r = rnd(1, rows.length - 1); if (Math.random() < 0.5) rows[r][1] = rows[r][1] + " шт."; else rows[r][2] = fmt(rows[r][2]) + " тг"; }
+    if (kind === "two") { const a = rows[1], c = rows[2]; rows = [head, [a[0] + ", " + c[0].toLowerCase(), a[1] + ", " + c[1], fmt(a[2]) + ", " + fmt(c[2])], ...rows.slice(3)]; }
+    if (kind === "nohead") { const c = rnd(1, 2); rows[0] = head.slice(); rows[0][c] = ""; }
+    const ans = { units: "Число записано с единицами измерения", two: "В одной ячейке несколько значений", nohead: "У столбца нет заголовка", none: "Ошибок нет" }[kind];
+    return { co: "7.1.2.1", kind: "Найди ошибку", pts: 1, type: "choice", options: ["Число записано с единицами измерения", "В одной ячейке несколько значений", "У столбца нет заголовка", "Ошибок нет"],
+      prompt: "Ученик построил табличную модель по тексту: <span class='story'>" + esc(b.text) + "</span>Какую ошибку он допустил?", sheet: sheetB(rows), answer: ans,
+      hint: "Проверь: у каждого столбца есть заголовок? В каждой ячейке одно значение? Числа записаны без «шт.» и «тг»?",
+      solution: { units: "Единицы измерения пишут в заголовке столбца, а в ячейке — только число. Иначе Excel посчитает значение текстом.", two: "Каждый товар — отдельная запись, в ячейке одно значение.", nohead: "У каждого поля должен быть заголовок.", none: "Все правила соблюдены: заголовки есть, одна запись — один товар, числа без единиц." }[kind] };
+  },
+  /* ---------- 7.1.2.1: строим модель ---------- */
+  build(b0) {
+    const b = b0 || makeBuild();
+    return { co: "7.1.2.1", kind: "Как на СОР", pts: 2, type: "grid", build: b, nrows: b.items.length + 2, ncols: 4,
+      prompt: "<span class='story'>" + esc(b.text) + "</span>Представьте информацию в виде электронной таблицы, содержащей столбцы <b>«Наименование»</b>, <b>«Количество»</b>, <b>«Цена за единицу»</b>. Заполните ячейки.",
+      hint: "Строка 1 — заголовки столбцов. Дальше — одна строка на каждый товар. В ячейки с числами пиши только число: 4, а не «4 шт.»; 150000, а не «150000 тг».",
+      solution: "Пример ответа:" + sheetB([["Наименование", "Количество", "Цена за единицу"], ...b.items.map((i) => [i.base, i.qty, i.price])]) + "1 балл — верные заголовки полей; 1 балл — все записи верны, числа без единиц измерения." };
+  },
+  /* ---------- 7.1.2.2: сортировка ---------- */
+  sortNum(tbl0) {
+    const tbl = tbl0 || makeTable(); const fi = tbl.theme.unique[1] && Math.random() < 0.4 ? 3 : 2;
+    const asc = Math.random() < 0.5; const n = tbl.recs.length;
+    const posList = tbl0 ? [["первой", 0]] : [["первой", 0], ["первой", 0], ["последней", n - 1], ["второй", 1], ["третьей", 2]];
+    const [pw, pi] = pick(posList);
+    const sorted = tbl.recs.slice().sort((a, b) => asc ? a[fi] - b[fi] : b[fi] - a[fi]);
+    const ansRec = sorted[pi];
+    return { co: "7.1.2.2", kind: tbl0 ? "Как на СОР" : "Сортировка", pts: 1, type: "choice", options: shuffle(tbl.recs.map((r) => r[0])), sheet: tbl0 ? "" : sheetB(tbl.rows),
+      prompt: (tbl0 ? "(a) " : "Таблица «" + tbl.theme.title + "». ") + "Какая запись окажется <b>" + pw + "</b> при сортировке по полю <b>«" + tbl.head[fi] + "»</b> в порядке <b>" + (asc ? "возрастания" : "убывания") + "</b>?",
+      answer: ansRec[0], hint: asc ? "По возрастанию: от меньшего к большему. Первой будет запись с наименьшим значением." : "По убыванию: от большего к меньшему. Первой будет запись с наибольшим значением.",
+      solution: "Порядок после сортировки:<ol class='order'>" + sorted.map((r, i) => "<li" + (i === pi ? " style='font-weight:700'" : "") + ">" + esc(r[0]) + " — " + fmt(r[fi]) + "</li>").join("") + "</ol>" };
+  },
+  sortText() {
+    const tbl = makeTable(); const asc = Math.random() < 0.5; const last = Math.random() < 0.35;
+    const sorted = tbl.recs.slice().sort((a, b) => asc ? ruCmp(a[0], b[0]) : ruCmp(b[0], a[0]));
+    const pi = last ? sorted.length - 1 : 0;
+    return { co: "7.1.2.2", kind: "Сортировка текста", pts: 1, type: "choice", options: shuffle(tbl.recs.map((r) => r[0])), sheet: sheetB(tbl.rows),
+      prompt: "Таблица «" + tbl.theme.title + "». Какая запись окажется <b>" + (last ? "последней" : "первой") + "</b> при сортировке по полю <b>«" + tbl.head[0] + "»</b> " + (asc ? "<b>от А до Я</b>" : "<b>от Я до А</b>") + "?",
+      answer: sorted[pi][0], hint: "Сравни первые буквы слов по алфавиту: А, Б, В, Г, Д, Е, Ж, З, И, К, Л, М, Н, О, П, Р, С, Т, У, Ф, Х, Ц, Ч, Ш, Э, Ю, Я.",
+      solution: "Порядок после сортировки:<ol class='order'>" + sorted.map((r, i) => "<li" + (i === pi ? " style='font-weight:700'" : "") + ">" + esc(r[0]) + "</li>").join("") + "</ol>" };
+  },
+  sortTwo() {
+    const tbl = makeTable(); const desc = Math.random() < 0.5;
+    const sorted = tbl.recs.slice().sort((a, b) => ruCmp(a[1], b[1]) || (desc ? b[2] - a[2] : a[2] - b[2]));
+    const pi = rnd(1, Math.min(3, sorted.length - 1)); const pw = ["первой", "второй", "третьей", "четвёртой"][pi];
+    return { co: "7.1.2.2", kind: "Сортировка по двум полям", pts: 1, type: "choice", options: shuffle(tbl.recs.map((r) => r[0])), sheet: sheetB(tbl.rows),
+      prompt: "Таблица «" + tbl.theme.title + "». Её отсортировали по полю <b>«" + tbl.head[1] + "»</b> от А до Я, а внутри одинаковых значений — по полю <b>«" + tbl.head[2] + "»</b> " + (desc ? "по убыванию" : "по возрастанию") + ". Какая запись окажется <b>" + pw + "</b>?",
+      answer: sorted[pi][0], hint: "Сначала сгруппируй записи по первому полю в алфавитном порядке. Потом внутри каждой группы упорядочи по второму полю.",
+      solution: "Порядок после сортировки:<ol class='order'>" + sorted.map((r, i) => "<li" + (i === pi ? " style='font-weight:700'" : "") + ">" + esc(r[0]) + " — " + esc(r[1]) + ", " + fmt(r[2]) + "</li>").join("") + "</ol>" };
+  },
+  sortConcept() {
+    const [q, opts, sol] = pick([
+      ["Что происходит при сортировке таблицы по полю «Цена»?", ["Переставляются записи целиком", "Меняется порядок только в столбце «Цена»", "Удаляются лишние записи", "Меняются названия полей"], "Запись «едет» целиком: товар остаётся вместе со своей ценой и количеством."],
+      ["Как упорядочит текст сортировка по возрастанию?", ["От А до Я", "От Я до А", "По длине слова", "Порядок не изменится"], "Для текста возрастание — алфавитный порядок от А до Я."],
+      ["Как упорядочит даты сортировка по убыванию?", ["От поздней даты к ранней", "От ранней даты к поздней", "По дням недели", "По номеру месяца"], "Убывание: от большего к меньшему, для дат — от поздней к ранней."],
+      ["Какая запись будет первой при сортировке чисел по убыванию?", ["С наибольшим значением", "С наименьшим значением", "Первая в исходной таблице", "Последняя в исходной таблице"], "По убыванию: сначала наибольшее значение."],
+      ["Почему перед сортировкой выделяют всю таблицу, а не один столбец?", ["Чтобы данные одной записи не перепутались", "Чтобы сортировка шла быстрее", "Чтобы удалить пустые строки", "Так требует формат ячеек"], "Если отсортировать один столбец, значения «уедут» от своих записей."],
+      ["Где в Excel находится команда «Сортировка»?", ["На вкладке «Данные»", "На вкладке «Вставка»", "В меню «Файл»", "На вкладке «Рецензирование»"], "Данные → Сортировка (также Главная → Сортировка и фильтр)."],
+    ]);
+    return { co: "7.1.2.2", kind: "Понятия", pts: 1, type: "choice", options: shuffle(opts), prompt: q, answer: opts[0], hint: "Вспомни: при сортировке меняется только порядок записей.", solution: sol };
+  },
+  /* ---------- 7.1.2.2: фильтрация ---------- */
+  filterOne(tbl0, prefix) {
+    for (let g = 0; g < 60; g++) {
+      const tbl = tbl0 || makeTable(); const fi = numFieldIdx(tbl); const kind = kindOf(tbl, fi);
+      const op = pick([">", ">=", "<", "<=", ">=", "<>"]); const vals = tbl.recs.map((r) => r[fi]);
+      const v = ["=", "<>", ">=", "<="].includes(op) || Math.random() < 0.5 ? pick(vals) : (kind === "year" ? rnd(2011, 2024) : pick(vals));
+      const left = tbl.recs.filter((r) => OPS[op](r[fi], v));
+      if (left.length === 0 || left.length === tbl.recs.length) continue;
+      return { co: "7.1.2.2", kind: tbl0 ? "Как на СОР" : "Фильтр", pts: 1, type: "number", sheet: tbl0 ? "" : sheetB(tbl.rows),
+        prompt: (prefix || "") + (tbl0 ? "" : "Таблица «" + tbl.theme.title + "». ") + "Сколько записей останется после фильтрации по полю <b>«" + tbl.head[fi] + "»</b> с условием <b>«" + condText(kind, op, v) + "»</b>?", answer: left.length,
+        hint: "Проверь каждую запись: подходит ли её значение под условие. «Больше или равно» включает само число, «больше» — нет.",
+        solution: "Останутся " + left.length + ": " + esc(remainList(left)) + "." };
+    }
+  },
+  filterText() {
+    const tbl = makeTable(); const c = pick(tbl.recs.map((r) => r[1])); const neg = Math.random() < 0.35;
+    const left = tbl.recs.filter((r) => neg ? r[1] !== c : r[1] === c);
+    return { co: "7.1.2.2", kind: "Фильтр по тексту", pts: 1, type: "number", sheet: sheetB(tbl.rows),
+      prompt: "Таблица «" + tbl.theme.title + "». Сколько записей останется после фильтрации по полю <b>«" + tbl.head[1] + "»</b> с условием <b>«" + (neg ? "не равно" : "равно") + " " + c + "»</b>?", answer: left.length,
+      hint: "Посчитай строки, в которых в поле «" + tbl.head[1] + "» " + (neg ? "НЕ записано" : "записано") + " «" + c + "».", solution: "Останутся " + left.length + ": " + esc(remainList(left)) + "." };
+  },
+  filterAnd(tbl0, prefix) {
+    for (let g = 0; g < 80; g++) {
+      const tbl = tbl0 || makeTable(); const fi = numFieldIdx(tbl); const kind = kindOf(tbl, fi);
+      const vals = [...new Set(tbl.recs.map((r) => r[fi]))].sort((a, b) => a - b); if (vals.length < 4) continue;
+      const i = rnd(0, vals.length - 3), j = rnd(i + 2, vals.length - 1); const a = vals[i], b = vals[j];
+      const [o1, o2] = pick([[">", "<"], [">=", "<="], [">", "<="], [">=", "<"]]);
+      const left = tbl.recs.filter((r) => OPS[o1](r[fi], a) && OPS[o2](r[fi], b));
+      if (left.length === 0 || left.length === tbl.recs.length) continue;
+      return { co: "7.1.2.2", kind: tbl0 ? "Как на СОР" : "Фильтр с И", pts: 1, type: "number", sheet: tbl0 ? "" : sheetB(tbl.rows),
+        prompt: (prefix || "") + (tbl0 ? "" : "Таблица «" + tbl.theme.title + "». ") + "Сколько записей останется после фильтрации по полю <b>«" + tbl.head[fi] + "»</b> с условиями <b>«" + condText(kind, o1, a) + "» И «" + condText(kind, o2, b) + "»</b>?", answer: left.length,
+        hint: "И — должны выполняться оба условия сразу. Это значения «между» двумя границами. Внимательно с границами: входит ли само число?",
+        solution: "Останутся " + left.length + ": " + esc(remainList(left)) + "." };
+    }
+  },
+  filterOr() {
+    for (let g = 0; g < 80; g++) {
+      const tbl = makeTable(); const fi = numFieldIdx(tbl); const kind = kindOf(tbl, fi);
+      const vals = [...new Set(tbl.recs.map((r) => r[fi]))].sort((a, b) => a - b); if (vals.length < 4) continue;
+      const i = rnd(0, vals.length - 3), j = rnd(i + 2, vals.length - 1); const a = vals[i], b = vals[j];
+      const o1 = pick(["<", "<="]), o2 = pick([">", ">="]);
+      const left = tbl.recs.filter((r) => OPS[o1](r[fi], a) || OPS[o2](r[fi], b));
+      if (left.length === 0 || left.length === tbl.recs.length) continue;
+      return { co: "7.1.2.2", kind: "Фильтр с ИЛИ", pts: 1, type: "number", sheet: sheetB(tbl.rows),
+        prompt: "Таблица «" + tbl.theme.title + "». Сколько записей останется после фильтрации по полю <b>«" + tbl.head[fi] + "»</b> с условиями <b>«" + condText(kind, o1, a) + "» ИЛИ «" + condText(kind, o2, b) + "»</b>?", answer: left.length,
+        hint: "ИЛИ — достаточно, чтобы выполнялось хотя бы одно условие. Останутся самые маленькие и самые большие значения.",
+        solution: "Останутся " + left.length + ": " + esc(remainList(left)) + "." };
+    }
+  },
+  filterTwo() {
+    for (let g = 0; g < 80; g++) {
+      const tbl = makeTable(); const c = pick(tbl.recs.map((r) => r[1])); const kind = kindOf(tbl, 2);
+      const op = pick([">", ">=", "<", "<="]); const v = pick(tbl.recs.map((r) => r[2]));
+      const left = tbl.recs.filter((r) => r[1] === c && OPS[op](r[2], v));
+      if (left.length === 0 || left.length === tbl.recs.filter((r) => r[1] === c).length) continue;
+      return { co: "7.1.2.2", kind: "Фильтр по двум полям", pts: 1, type: "number", sheet: sheetB(tbl.rows),
+        prompt: "Таблица «" + tbl.theme.title + "». Сначала установили фильтр по полю <b>«" + tbl.head[1] + "»</b> с условием <b>«равно " + c + "»</b>, затем по полю <b>«" + tbl.head[2] + "»</b> с условием <b>«" + condText(kind, op, v) + "»</b>. Сколько записей останется?", answer: left.length,
+        hint: "Фильтры по разным полям работают вместе: запись остаётся, только если подходит под оба условия.",
+        solution: "Останутся " + left.length + ": " + esc(remainList(left)) + "." };
+    }
+  },
+  filterConcept() {
+    const [q, opts, sol] = pick([
+      ["Что происходит с записями, которые не подходят под условие фильтра?", ["Скрываются, но остаются в таблице", "Удаляются навсегда", "Перемещаются в конец таблицы", "Окрашиваются красным"], "Фильтр только скрывает строки. Если снять фильтр, все записи снова видны."],
+      ["Фильтр с условием «больше или равно 9». Останется ли запись со значением 9?", ["Да", "Нет"], "«Больше или равно» включает само число 9."],
+      ["Фильтр с условиями «после 2018 года» И «до 2022 года». Останется ли запись с годом 2018?", ["Нет", "Да"], "«После 2018» — это 2019 и позже, сам 2018 не входит."],
+      ["Чем условие И отличается от условия ИЛИ?", ["И — выполняются оба условия, ИЛИ — хотя бы одно", "И — хотя бы одно условие, ИЛИ — оба", "Ничем не отличается", "И работает только с текстом"], "И — нужны оба условия сразу, ИЛИ — достаточно одного."],
+      ["Как снова увидеть все записи после фильтрации?", ["Очистить (снять) фильтр", "Отсортировать таблицу", "Удалить столбец", "Ввести записи заново"], "Данные → Очистить (или «Выделить всё» в списке фильтра)."],
+      ["Фильтр с условиями «меньше 5» ИЛИ «больше 10». Останется ли запись со значением 7?", ["Нет", "Да"], "7 не меньше 5 и не больше 10 — ни одно условие не выполнено."],
+      ["Фильтр с условием «не равно 7А» по полю «Класс». Какие записи останутся?", ["Все, кроме учеников 7А", "Только ученики 7А", "Ни одной записи", "Все записи"], "«Не равно» скрывает записи с этим значением."],
+    ]);
+    return { co: "7.1.2.2", kind: "Понятия", pts: 1, type: "choice", options: shuffle(opts), prompt: q, answer: opts[0], hint: "Фильтр показывает только подходящие записи, остальные скрывает.", solution: sol };
+  },
+};
+
+/* ======================= ПРОВЕРКА ТАБЛИЦЫ ======================= */
+const HEAD_RX = { name: /^(НАИМЕН|НАЗВ|ТОВАР|ПРЕДМЕТ)/, qty: /^КОЛ/, price: /ЦЕН/ };
+function gradeGrid(q, cells) {
+  // cells[r][c] — строки введённого текста
+  const head = cells[0].map(canon); const col = {};
+  for (const k of ["name", "qty", "price"]) { const i = head.findIndex((h) => HEAD_RX[k].test(h)); col[k] = i; }
+  const headOk = col.name >= 0 && col.qty >= 0 && col.price >= 0 && new Set([col.name, col.qty, col.price]).size === 3;
+  const msgs = []; const marks = {};
+  if (!headOk) msgs.push("Заголовки: в строке 1 нужны «Наименование», «Количество», «Цена за единицу».");
+  const c = headOk ? col : { name: 0, qty: 1, price: 2 };
+  let recOk = true; const used = new Set();
+  for (const it of q.build.items) {
+    const rx = new RegExp("^(" + it.stem + ")");
+    const ri = cells.findIndex((row, r) => r > 0 && rx.test(canon(row[c.name] || "")));
+    if (ri < 0) { recOk = false; msgs.push("Нет записи для товара «" + it.base + "»."); continue; }
+    if (used.has(ri)) { recOk = false; } used.add(ri);
+    const chk = (key, want, label) => {
+      const raw = cells[ri][c[key]] || ""; const addr = colStr(c[key] + 1) + (ri + 1); const n = parseUserNumber(raw);
+      if (n === null) { recOk = false; marks[addr] = false; msgs.push(raw.trim() ? addr + ": «" + raw.trim() + "» — в ячейке должно быть только число, без единиц измерения." : addr + ": не заполнено поле «" + label + "»."); }
+      else if (n !== want) { recOk = false; marks[addr] = false; msgs.push(addr + ": " + label.toLowerCase() + " для «" + it.base + "» — " + fmt(want) + ", а не " + fmt(n) + "."); }
+      else marks[addr] = true;
+    };
+    chk("qty", it.qty, "Количество"); chk("price", it.price, "Цена");
+  }
+  cells.forEach((row, r) => { if (r > 0 && !used.has(r) && row.some((x) => x.trim())) { recOk = false; msgs.push("Строка " + (r + 1) + ": лишние данные — одна запись = один товар."); } });
+  const parts = [{ label: "заголовки полей", ok: headOk }, { label: "записи: каждый товар в своей строке, числа без единиц", ok: recOk }];
+  const score = (headOk ? 1 : 0) + (recOk ? 1 : 0);
+  return { ok: score === 2, score, max: 2, parts, msg: msgs.slice(0, 4).join(" "), marks, headOk };
+}
+
+
+/* ======================= ОБЪЕДИНЕНИЕ ======================= */
+Object.assign(GEN, GENB);
+const GENS_A = ["dataType", "fmtValue", "fmtUse", "fmtShow", "fmtTable", "arithValue", "writeArith", "simpleFn", "simpleValue", "copyRef", "refType", "fixRef", "logicValue", "logicBool", "writeIf", "writeNot", "writeCountif", "writeSumif", "valueCountSum", "fixError"];
+const GENS_B = ["whatSel", "countRF", "textCount", "modelError", "build", "sortNum", "sortText", "sortTwo", "sortConcept", "filterOne", "filterText", "filterAnd", "filterOr", "filterTwo", "filterConcept"];
+const GOALS = [
+  { co: "7.1.1.1", sec: "А", name: "Типы и форматы данных" },
+  { co: "7.1.1.2", sec: "А", name: "Формулы, СУММ…МИН" },
+  { co: "7.1.1.3", sec: "А", name: "Ссылки" },
+  { co: "7.4.2.1", sec: "А", name: "ЕСЛИ, И, ИЛИ, НЕ" },
+  { co: "7.4.2.2", sec: "А", name: "СЧЕТЕСЛИ, СУММЕСЛИ" },
+  { co: "7.1.2.1", sec: "В", name: "Табличная модель" },
+  { co: "7.1.2.2", sec: "В", name: "Сортировка и фильтрация" },
+];
+const CO_OF = {}; [...GENS_A, ...GENS_B].forEach((g) => { try { CO_OF[g] = GEN[g]().co; } catch (e) {} });
+
+const SECTIONS = [
+  { id: "mix", label: "Вперемешку", sub: "оба раздела", title: "Повторение вперемешку", full: "Случайные задания по всем целям двух разделов — как на СОЧ.", pool: () => [...GENS_A, ...GENS_B] },
+  { id: "a", label: "Раздел 7.2А", sub: "Электронные таблицы", title: "Раздел 7.2А — Электронные таблицы", full: "Форматы данных, формулы, ссылки, ЕСЛИ/И/ИЛИ/НЕ, СЧЕТЕСЛИ/СУММЕСЛИ.", pool: () => GENS_A },
+  { id: "b", label: "Раздел 7.2В", sub: "Табличная модель", title: "Раздел 7.2В — Табличная модель", full: "Модель по тексту, запись и поле, сортировка и фильтрация.", pool: () => GENS_B },
+  { id: "weak", label: "Слабые места", sub: "по статистике", title: "Тренировка слабых мест", full: "", pool: null },
+  { id: "soch", label: "Мини-СОЧ", sub: "8 заданий • 20 б.", title: "Мини-СОЧ за 2 четверть", full: "8 заданий, 20 баллов, как в спецификации: раздел 7.2А — 15 баллов, раздел 7.2В — 5 баллов. Время на СОЧ — 40 минут.", pool: null },
+];
+
+/* ======================= СОСТОЯНИЕ ======================= */
+const store = { get() { try { return JSON.parse(localStorage.getItem("soch72") || "{}"); } catch (e) { return {}; } }, set(v) { try { localStorage.setItem("soch72", JSON.stringify(v)); } catch (e) {} } };
+let stats = store.get();
+let current = "mix", lastGen = {};
+function bump(co, ok) { stats[co] = stats[co] || { done: 0, right: 0 }; stats[co].done++; if (ok) stats[co].right++; store.set(stats); renderProgress(); }
+function weakest() {
+  const score = (g) => { const s = stats[g.co]; return s ? (s.right + 1) / (s.done + 2) : 0.5; };
+  return GOALS.slice().sort((x, y) => score(x) - score(y) || ((stats[x.co] || {}).done || 0) - ((stats[y.co] || {}).done || 0))[0];
+}
+
+/* ======================= ПРОГРЕСС ======================= */
+const $prog = document.getElementById("progress");
+function renderProgress() {
+  let h = "";
+  GOALS.forEach((g) => {
+    const s = stats[g.co]; const pct = s && s.done ? Math.round(100 * s.right / s.done) : null;
+    const lvl = pct === null ? "none" : pct >= 80 ? "good" : pct >= 50 ? "mid" : "low";
+    h += "<div class='pg " + lvl + "'><div class='pg-top'><span class='pg-co'>" + g.co + "</span><span class='pg-num'>" + (s ? s.right + "/" + s.done : "—") + "</span></div><div class='pg-name'>" + esc(g.name) + "</div><div class='bar'><i style='width:" + (pct || 0) + "%'></i></div></div>";
+  });
+  $prog.innerHTML = h;
+}
+
+/* ======================= ОТРИСОВКА ======================= */
+const $tabs = document.getElementById("tabs"), $panel = document.getElementById("panel");
+function renderTabs() {
+  $tabs.innerHTML = "";
+  SECTIONS.forEach((s) => {
+    const b = document.createElement("button"); b.setAttribute("role", "tab"); b.id = "tab-" + s.id; b.setAttribute("aria-selected", String(s.id === current));
+    b.innerHTML = esc(s.label) + "<small>" + esc(s.sub) + "</small>"; b.onclick = () => { location.hash = s.id; };
+    $tabs.appendChild(b);
+  });
+}
+const SEEN_KEY = "soch72seen";
+let seen = new Set();
+try { seen = new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || "[]")); } catch (e) { seen = new Set(); }
+function taskSig(q) {
+  const s = q.kind + "|" + q.prompt + "|" + (q.sheet || "") + "|" + (q.rows ? JSON.stringify(q.rows) : "") + "|" + (q.ncols || "") + "|" + (q.nrows || "");
+  let h1 = 5381, h2 = 52711;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = ((h1 << 5) + h1 + c) | 0; h2 = ((h2 << 5) ^ (h2 >>> 2) ^ c) | 0; }
+  return (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36) + s.length.toString(36);
+}
+function updateSeenLabel() { const el = document.getElementById("seen-count"); if (el) el.textContent = String(seen.size); }
+function rememberTask(q) {
+  seen.add(taskSig(q));
+  if (seen.size > 6000) seen = new Set(Array.from(seen).slice(-3000));
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify(Array.from(seen))); } catch (e) {}
+  updateSeenLabel();
+}
+function nextFrom(key, pool) {
+  let q = null;
+  for (let t = 0; t < 120 && !q; t++) {
+    const p = pool.filter((g) => g !== lastGen[key] || pool.length === 1);
+    const g = pick(p), c = GEN[g]();
+    if (!seen.has(taskSig(c))) { q = c; lastGen[key] = g; }
+  }
+  if (!q) { const g = pick(pool); lastGen[key] = g; q = GEN[g](); }
+  rememberTask(q);
+  return q;
+}
+function showSection(id) {
+  current = SECTIONS.some((s) => s.id === id) ? id : "mix"; renderTabs();
+  const sec = SECTIONS.find((s) => s.id === current); $panel.innerHTML = "";
+  const head = document.createElement("div"); head.className = "panel-head";
+  head.innerHTML = "<div><h2>" + esc(sec.title) + "</h2><p class='co' id='sec-sub'>" + esc(sec.full) + "</p></div>";
+  $panel.appendChild(head);
+  if (sec.id === "soch") return renderSoch();
+  const host = document.createElement("div"); $panel.appendChild(host);
+  const draw = () => {
+    host.innerHTML = "";
+    let q;
+    if (sec.id === "weak") {
+      const g = weakest(); const pool = [...GENS_A, ...GENS_B].filter((x) => CO_OF[x] === g.co);
+      document.getElementById("sec-sub").textContent = "Сейчас тренируем: " + g.co + " — " + g.name + ". Тема выбирается по твоей статистике: где меньше всего верных ответов.";
+      q = nextFrom("weak", pool);
+    } else q = nextFrom(sec.id, sec.pool());
+    host.appendChild(card(q, { onNew: draw, record: true }));
+  };
+  draw();
+}
+
+/* ======================= КАРТОЧКА ЗАДАНИЯ ======================= */
+let gid = 0;
+function card(q, opt = {}) {
+  const el = document.createElement("div"); el.className = "q"; const uid = "q" + (++gid);
+  el.innerHTML = "<div class='qmeta'>" + (opt.num ? "<span class='chip num'>" + esc(opt.num) + "</span>" : "") + "<span class='chip'>" + q.co + "</span><span class='chip kind'>" + esc(q.kind) + "</span><span class='chip pts'>[" + q.pts + "]</span></div><p class='prompt'>" + q.prompt + "</p>" + (q.sheet || "");
+  const inputBox = document.createElement("div"); el.appendChild(inputBox); let getVal;
+  if (q.type === "formula") {
+    inputBox.className = "fx"; inputBox.innerHTML = "<span class='ref'>" + esc(q.cell) + "</span><span class='ico'>fx</span><input id='" + uid + "' autocomplete='off' autocapitalize='off' spellcheck='false' placeholder='=' aria-label='Формула для " + esc(q.cell) + "'>";
+    const inp = inputBox.querySelector("input"); getVal = () => inp.value; inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !opt.mini) check(); });
+  } else if (q.type === "number") {
+    inputBox.className = "num"; inputBox.innerHTML = "<input id='" + uid + "' inputmode='decimal' autocomplete='off' placeholder='Ответ' aria-label='Ответ'>";
+    const inp = inputBox.querySelector("input"); getVal = () => inp.value; inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !opt.mini) check(); });
+  } else if (q.type === "choice") {
+    inputBox.className = "choices"; let chosen = null;
+    q.options.forEach((o) => { const b = document.createElement("button"); b.type = "button"; b.textContent = o; b.setAttribute("aria-pressed", "false"); b.onclick = () => { chosen = o; inputBox.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); if (!opt.mini) check(); }; inputBox.appendChild(b); });
+    getVal = () => chosen;
+  } else if (q.type === "fmt4") {
+    inputBox.className = "fmtrows";
+    q.rows.forEach((r, i) => { const d = document.createElement("div"); d.className = "fmtrow"; d.innerHTML = "<b>" + r.col + "</b><span class='val'>" + esc(r.val) + "</span><select id='" + uid + i + "' aria-label='Формат для столбца " + r.col + "'><option value=''>— выбери формат —</option>" + FORMATS.map((f) => "<option>" + f + "</option>").join("") + "</select>"; inputBox.appendChild(d); });
+    getVal = () => [...inputBox.querySelectorAll("select")].map((s) => s.value);
+  } else if (q.type === "grid") {
+    inputBox.className = "sheet-box";
+    let h = "<table class='sheet grid'><tr><th></th>" + Array.from({ length: q.ncols }, (_, i) => "<th>" + colStr(i + 1) + "</th>").join("") + "</tr>";
+    for (let r = 1; r <= q.nrows; r++) { h += "<tr><th>" + r + "</th>"; for (let c = 1; c <= q.ncols; c++) h += "<td data-a='" + colStr(c) + r + "'><input id='" + uid + "-" + colStr(c) + r + "' autocomplete='off' spellcheck='false' aria-label='Ячейка " + colStr(c) + r + "'></td>"; h += "</tr>"; }
+    inputBox.innerHTML = h + "</table>";
+    getVal = () => Array.from({ length: q.nrows }, (_, r) => Array.from({ length: q.ncols }, (_, c) => inputBox.querySelector("#" + uid + "-" + colStr(c + 1) + (r + 1)).value));
+  }
+  const fb = document.createElement("div"); fb.hidden = true; el.appendChild(fb);
+  const actions = document.createElement("div"); actions.className = "actions"; el.appendChild(actions);
+  let tries = 0, recorded = false; let solBtn = null;
+  const btn = (t, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn " + cls; b.textContent = t; b.onclick = fn; actions.appendChild(b); return b; };
+  function show(kind, html) { fb.hidden = false; fb.className = "fb " + kind; fb.innerHTML = html; }
+  function grade() {
+    const v = getVal();
+    if (q.type === "choice") { if (!v) return null; const ok = v === q.answer; return { ok, score: ok ? q.pts : 0, max: q.pts }; }
+    if (q.type === "number") { if (!String(v).trim()) return null; const n = parseUserNumber(v); if (n === null) return { ok: false, score: 0, max: q.pts, msg: "Введи число. Дробную часть пиши через запятую: 3,5." }; return { ok: same(n, q.answer), score: same(n, q.answer) ? q.pts : 0, max: q.pts }; }
+    if (q.type === "fmt4") { if (v.some((x) => !x)) return null; const right = v.filter((x, i) => x === q.rows[i].f).length; return { ok: right === 4, score: Math.floor(right / 2), max: q.pts, right }; }
+    if (q.type === "grid") { if (!v.flat().some((x) => x.trim())) return null; return gradeGrid(q, v); }
+    if (q.type === "formula") {
+      if (!String(v).trim()) return null;
+      if (q.plain) { let ok = false, msg = ""; try { parse(v); ok = normFormulaText(v) === normFormulaText(q.exp); } catch (e) { msg = e.message; } return { ok, score: ok ? 1 : 0, max: 1, msg: ok ? "" : msg || "Адреса не совпадают. Проверь, какие части ссылки сдвигаются." }; }
+      if (q.copyCheck) {
+        try { const a = parse(v); const shifted = parse(shiftFormula(v, q.copyCheck.dr, 0)); const e1 = parse("=B3*$B$1"), e2 = parse(q.copyCheck.expected);
+          const ok = q.copyCheck.envs.every((env) => same(evaluate(a, env), evaluate(e1, env)) && same(evaluate(shifted, env), evaluate(e2, env)));
+          if (ok) return { ok: true, score: 1, max: 1 };
+          const okHere = q.copyCheck.envs.every((env) => same(evaluate(a, env), evaluate(e1, env)));
+          return { ok: false, score: 0, max: 1, msg: okHere ? "В C3 ответ верный, но после протягивания до C5 ссылка на курс «уедет» вниз. Закрепи её знаком $." : "Формула даёт другой результат." };
+        } catch (e) { return { ok: false, score: 0, max: 1, msg: e.message }; }
+      }
+      return checkFormula(v, q.spec);
+    }
+  }
+  function render(r) {
+    if (!r) { show("hint", "Сначала введи ответ."); return; }
+    let h = "<strong>" + (r.ok ? "Верно! " : "Пока неверно. ") + (q.pts > 1 || r.score ? r.score + " из " + r.max + " балл." : "") + "</strong>";
+    if (r.parts && r.parts.length) h += "<ul class='parts'>" + r.parts.map((p) => "<li><span class='mk " + (p.ok ? "y" : "n") + "'>" + (p.ok ? "+1" : "0") + "</span><span>" + esc(p.label) + "</span></li>").join("") + "</ul>";
+    if (r.msg && !r.ok) h += "<span>" + esc(r.msg) + "</span>";
+    if (q.type === "fmt4" && !r.ok && r.right !== undefined) { el.querySelectorAll("select").forEach((s, i) => s.className = s.value === q.rows[i].f ? "right" : "wrong"); h += "<span>Верно " + r.right + " из 4. Красным отмечены ошибки.</span>"; }
+    if (q.type === "choice") inputBox.querySelectorAll("button").forEach((b) => { b.classList.toggle("right", r.ok && b.getAttribute("aria-pressed") === "true"); b.classList.toggle("wrong", !r.ok && b.getAttribute("aria-pressed") === "true"); });
+    if (q.type === "grid" && r.marks) inputBox.querySelectorAll("td[data-a]").forEach((td) => { const m = r.marks[td.dataset.a]; td.classList.toggle("right", m === true); td.classList.toggle("wrong", m === false); });
+    if (r.ok) h += "<span class='sol'>" + q.solution + "</span>";
+    show(r.ok ? "ok" : "bad", h);
+  }
+  function check() { const r = grade(); render(r); if (r) { tries++; if (opt.record && !recorded) { recorded = true; bump(q.co, r.ok); } if (!r.ok && tries >= 2 && solBtn) solBtn.hidden = false; } return r; }
+  if (!opt.mini) {
+    btn("Проверить", "primary", check);
+    btn("Подсказка", "", () => show("hint", "<strong>Подсказка.</strong><span>" + esc(q.hint) + "</span>"));
+    solBtn = btn("Показать ответ", "ghost", () => show("hint", "<span class='sol'>" + q.solution + "</span>")); solBtn.hidden = true;
+    btn("Новое задание", "", () => opt.onNew && opt.onNew());
+  }
+  el._grade = () => { const r = grade() || { ok: false, score: 0, max: q.pts, msg: "Нет ответа." }; render(r); if (!r.ok) fb.innerHTML += "<span class='sol'>" + q.solution + "</span>"; return r; };
+  el._q = q;
+  return el;
+}
+
+/* ======================= МИНИ-СОЧ ======================= */
+function sectionHead(t) { const d = document.createElement("div"); d.className = "sechead"; d.textContent = t; return d; }
+function renderSoch() {
+  const intro = document.createElement("p"); intro.className = "prompt"; intro.innerHTML = "Реши все задания, потом нажми «Проверить работу». Засеки 40 минут. Формулы проверяются по частям, как в схеме выставления баллов.";
+  $panel.appendChild(intro);
+  let lv; for (let k = 0; k < 30; k++) { lv = GEN.logicValue(); if (/заменить/.test(lv.prompt)) break; }
+  const tbl = makeTable();
+  const list = [
+    ["1", GEN.fmtTable(), "А"], ["2", lv, "А"], ["3", GEN.logicBool(), "А"], ["4", GEN.writeCountif(), "А"], ["5", GEN.writeSumif(), "А"], ["6", GEN.writeIf(), "А"],
+    ["7", GEN.build(), "В"], ["8a", GEN.sortNum(tbl), "В"], ["8b", GEN.filterOne(tbl, "(b) "), "В"], ["8c", GEN.filterAnd(tbl, "(c) "), "В"],
+  ];
+  const cards = list.map(([n, q]) => card(q, { mini: true, num: "№ " + n }));
+  $panel.appendChild(sectionHead("Раздел 7.2А — Электронные таблицы • 15 баллов"));
+  cards.slice(0, 6).forEach((c) => $panel.appendChild(c));
+  $panel.appendChild(sectionHead("Раздел 7.2В — Табличная модель • 5 баллов"));
+  $panel.appendChild(cards[6]);
+  const t = document.createElement("div"); t.className = "q"; t.innerHTML = "<div class='qmeta'><span class='chip num'>№ 8</span><span class='chip'>7.1.2.2</span></div><p class='prompt'>Дана таблица «" + esc(tbl.theme.title) + "».</p>" + sheetB(tbl.rows);
+  $panel.appendChild(t); cards.slice(7).forEach((c) => $panel.appendChild(c));
+  const max = list.reduce((s, x) => s + x[1].pts, 0);
+  const tot = document.createElement("div"); tot.className = "minitotal";
+  tot.innerHTML = "<div class='score' id='mini-score'>— <small>/ " + max + " баллов</small></div>";
+  const acts = document.createElement("div"); acts.className = "actions";
+  const b1 = document.createElement("button"); b1.type = "button"; b1.className = "btn primary"; b1.textContent = "Проверить работу";
+  const b2 = document.createElement("button"); b2.type = "button"; b2.className = "btn"; b2.textContent = "Новый вариант";
+  b1.onclick = () => {
+    let sum = 0; const bySec = { "А": [0, 0], "В": [0, 0] };
+    cards.forEach((c, i) => { const r = c._grade(); sum += r.score; bySec[list[i][2]][0] += r.score; bySec[list[i][2]][1] += c._q.pts; bump(c._q.co, r.ok); });
+    document.getElementById("mini-score").innerHTML = sum + " <small>/ " + max + " баллов • 7.2А: " + bySec["А"][0] + "/" + bySec["А"][1] + " • 7.2В: " + bySec["В"][0] + "/" + bySec["В"][1] + "</small>";
+    b1.disabled = true;
+  };
+  b2.onclick = () => showSection("soch");
+  acts.append(b1, b2); tot.appendChild(acts); $panel.appendChild(tot);
+}
+window.addEventListener("hashchange", () => showSection(location.hash.slice(1)));
+renderProgress();
+updateSeenLabel();
+showSection(location.hash.slice(1) || "mix");
+</script>
+
+</body></html>
